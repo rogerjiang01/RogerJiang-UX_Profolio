@@ -53,11 +53,11 @@
                     </div>
                 </div>
 
-                <div class="portrait-decoration">
+                <!-- <div class="portrait-decoration">
                     <div class="logo-overlay">
                         <img src="/public/images/LOGO2.svg" alt="" />
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
     </section>
@@ -148,13 +148,14 @@
     }
 
     .portrait-frame {
-        width: calc(320px + 92px);
+        width: calc(360px);
     }
 
     .portrait-image {
-        width: 320px;
-        border-radius: 8px;
+        width: 360px;
+        /* border-radius: 8px; */
         overflow: hidden;
+        transform: scaleX(-1);
     }
 
     .portrait-image img {
@@ -189,10 +190,10 @@
             gap: 40px;
         }
         .portrait-frame {
-            width: calc(240px + 80px);
+            width: calc(320px);
         }
         .portrait-image {
-            width: 240px;
+            width: 320px;
         }
         .portrait-decoration {
             left: 80px;
@@ -220,7 +221,7 @@
 
         .hero-content {
             flex-direction: column;
-            gap: 32px;
+            gap: 0;
             align-items: center;
         }
 
@@ -239,7 +240,7 @@
         }
 
         .portrait-image {
-            width: 270px;
+            width: 320px;
             border-radius: 12px;
         }
 
