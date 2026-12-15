@@ -1,8 +1,10 @@
 <template>
     <article class="media-card">
         <div class="media-card__media">
-            <!-- videoSrc 範例: /public/_videos/reframe/c79dd2cc47a4f15d29d9930e1b5aef836d3f4bfa -->
-            <video :src="videoSrc" autoplay loop muted playsinline :aria-label="title" class="non-interactive-video" />
+            <!-- 影片進入畫面才載入與播放；載入前先顯示同名的 -poster.webp 首幀 -->
+            <video ref="videoEl" :poster="posterSrc" preload="none" loop muted playsinline :aria-label="title" class="non-interactive-video">
+                <source :src="videoSrc" type="video/mp4" />
+            </video>
         </div>
 
         <div class="media-card__body">
@@ -18,15 +20,41 @@
   Props:
     - title: 卡片標題 (string)
     - description: 卡片描述 (string)
-    - videoSrc: 影片完整路徑 (string)，例："/public/_videos/reframe/c79dd2cc47a4f15d29d9930e1b5aef836d3f4bfa"
+    - videoSrc: 影片完整路徑 (string)，例："/_videos/reframe/Food.mp4"
+      同資料夾需有同名的首幀圖 Food-poster.webp
 */
-    import { defineProps } from "vue";
+    import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
     const props = defineProps({
         title: { type: String, required: true },
         description: { type: String, required: true },
         videoSrc: { type: String, required: true },
     });
+
+    const posterSrc = computed(() => props.videoSrc.replace(/\.mp4$/, "-poster.webp"));
+    const videoEl = ref(null);
+    let observer = null;
+
+    onMounted(() => {
+        const video = videoEl.value;
+        if (!video) return;
+        // 使用者偏好減少動態時只顯示首幀，不自動播放
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!("IntersectionObserver" in window)) {
+            video.play().catch(() => {});
+            return;
+        }
+        observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) video.play().catch(() => {});
+                else video.pause();
+            },
+            { rootMargin: "200px 0px" }
+        );
+        observer.observe(video);
+    });
+
+    onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <style scoped>

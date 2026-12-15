@@ -16,7 +16,7 @@
                 <div class="wireframe wireframe-1">
                     <h5>Wireframe 1: 摘要介面</h5>
                     <div class="wireframe-card">
-                        <img class="pointer" src="/public/images/reframe/wireframe_index.png" alt="Wireframe 1 - 摘要介面" @click="openLightbox('images/reframe/wireframe_index.png', 'Wireframe 1 - 摘要介面')" />
+                        <img loading="lazy" decoding="async" class="pointer" src="/images/reframe/wireframe_index.webp" alt="Wireframe 1 - 摘要介面" @click="openLightbox('/images/reframe/wireframe_index.webp', 'Wireframe 1 - 摘要介面')" />
                     </div>
                 </div>
 
@@ -24,7 +24,7 @@
                 <div class="wireframe wireframe-2">
                     <h5>Wireframe 2: 訓練介面</h5>
                     <div class="wireframe-card">
-                        <img class="pointer" src="/public/images/reframe/wireframe_train.png" alt="Wireframe 2 - 訓練介面" @click="openLightbox('images/reframe/wireframe_train.png', 'Wireframe 2 - 訓練介面')" />
+                        <img loading="lazy" decoding="async" class="pointer" src="/images/reframe/wireframe_train.webp" alt="Wireframe 2 - 訓練介面" @click="openLightbox('/images/reframe/wireframe_train.webp', 'Wireframe 2 - 訓練介面')" />
                     </div>
                 </div>
 
@@ -32,7 +32,7 @@
                 <div class="wireframe wireframe-3">
                     <h5>Wireframe 3: 飲食介面</h5>
                     <div class="wireframe-card">
-                        <img class="pointer" src="/public/images/reframe/wireframe_food.png" alt="Wireframe 3 - 飲食介面" @click="openLightbox('images/reframe/wireframe_food.png', 'Wireframe 3 - 飲食介面')" />
+                        <img loading="lazy" decoding="async" class="pointer" src="/images/reframe/wireframe_food.webp" alt="Wireframe 3 - 飲食介面" @click="openLightbox('/images/reframe/wireframe_food.webp', 'Wireframe 3 - 飲食介面')" />
                     </div>
                 </div>
 
@@ -40,7 +40,7 @@
                 <div class="wireframe wireframe-4">
                     <h5>Wireframe 4: 個人介面</h5>
                     <div class="wireframe-card">
-                        <img class="pointer" src="/public/images/reframe/wireframe_account.png" alt="Wireframe 4 - 個人介面" @click="openLightbox('images/reframe/wireframe_account.png', 'Wireframe 4 - 個人介面')" />
+                        <img loading="lazy" decoding="async" class="pointer" src="/images/reframe/wireframe_account.webp" alt="Wireframe 4 - 個人介面" @click="openLightbox('/images/reframe/wireframe_account.webp', 'Wireframe 4 - 個人介面')" />
                     </div>
                 </div>
             </div>
@@ -53,13 +53,13 @@
 
                 <div class="usability-images">
                     <div class="usability-image example1">
-                        <img class="pointer" src="/public/images/reframe/example1-1.png" alt="Usability test - example1 before" @click="openLightbox('images/reframe/example1-1.png', 'Usability test - example1 before')" />
-                        <img class="after pointer" src="/public/images/reframe/example1-2.png" alt="Usability test - example1 after" @click="openLightbox('images/reframe/example1-2.png', 'Usability test - example1 after')" />
+                        <img loading="lazy" decoding="async" class="pointer" src="/images/reframe/example1-1.png" alt="Usability test - example1 before" @click="openLightbox('/images/reframe/example1-1.png', 'Usability test - example1 before')" />
+                        <img loading="lazy" decoding="async" class="after pointer" src="/images/reframe/example1-2.webp" alt="Usability test - example1 after" @click="openLightbox('/images/reframe/example1-2.webp', 'Usability test - example1 after')" />
                     </div>
 
                     <div class="usability-image example2">
-                        <img class="pointer" src="/public/images/reframe/example2-1.png" alt="Usability test - example2 before" @click="openLightbox('images/reframe/example2-1.png', 'Usability test - example2 before')" />
-                        <img class="after pointer" src="/public/images/reframe/example2-2.png" alt="Usability test - example2 after" @click="openLightbox('images/reframe/example2-2.png', 'Usability test - example2 after')" />
+                        <img loading="lazy" decoding="async" class="pointer" src="/images/reframe/example2-1.png" alt="Usability test - example2 before" @click="openLightbox('/images/reframe/example2-1.png', 'Usability test - example2 before')" />
+                        <img loading="lazy" decoding="async" class="after pointer" src="/images/reframe/example2-2.webp" alt="Usability test - example2 after" @click="openLightbox('/images/reframe/example2-2.webp', 'Usability test - example2 after')" />
                     </div>
                 </div>
             </div>

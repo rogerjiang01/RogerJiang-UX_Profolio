@@ -4,7 +4,7 @@
             <div class="situation-section__header">
                 <h3 class="situation-title">THE SITUATION & TASK</h3>
                 <h3 class="situation-section__lead">蒔在咖啡是一間即將於2024年4月開始試營運的咖啡廳，店主邀請我為他的店設計菜單。</h3>
-                <ScrollRevealImage src="/images/cafe-menu/situation-image.jpg" alt="蒔在咖啡店面照片" custom-class="situation-img" />
+                <ScrollRevealImage src="/images/cafe-menu/situation-image.webp" alt="蒔在咖啡店面照片" custom-class="situation-img" />
             </div>
         </div>
 
@@ -31,11 +31,11 @@
         <template>
             <div class="gallery-section">
                 <div class="gallery-window" ref="windowRef">
-                    <img class="logo" src="/public/images/cafe-menu/logo-sit_tsai.svg" alt="蒔在咖啡Logo" />
+                    <img loading="lazy" decoding="async" class="logo" src="/images/cafe-menu/logo-sit_tsai.svg" alt="蒔在咖啡Logo" />
                     <div class="gallery" :style="{ transform: `translateY(${offsetY}px)` }">
-                        <img src="/public/images/cafe-menu/situation-gallery-1.jpg" alt="蒔在咖啡店內照片1" />
-                        <img src="/public/images/cafe-menu/situation-gallery-2.jpg" alt="蒔在咖啡店內照片2" />
-                        <img src="/public/images/cafe-menu/situation-gallery-3.jpg" alt="蒔在咖啡店內照片3" />
+                        <img loading="lazy" decoding="async" src="/images/cafe-menu/situation-gallery-1.webp" alt="蒔在咖啡店內照片1" />
+                        <img loading="lazy" decoding="async" src="/images/cafe-menu/situation-gallery-2.webp" alt="蒔在咖啡店內照片2" />
+                        <img loading="lazy" decoding="async" src="/images/cafe-menu/situation-gallery-3.webp" alt="蒔在咖啡店內照片3" />
                     </div>
                 </div>
             </div>

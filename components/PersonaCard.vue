@@ -3,7 +3,7 @@
         <div class="row g-3 align-items-center" :class="reverse ? 'flex-row-reverse' : ''">
             <div class="persona-img col-12 col-lg-6">
                 <!-- 圖片位置（請把檔案放到 /public/images/reframe/ ）-->
-                <img :src="imgSrc" :alt="imgAlt" class="img-fluid" />
+                <img loading="lazy" decoding="async" :src="imgSrc" :alt="imgAlt" class="img-fluid" />
             </div>
 
             <div class="persona-content col-12 col-lg-6 px-4">
@@ -53,10 +53,10 @@
     }
     .persona-quote {
         font-style: italic;
-        color: var(--main-700);
+        color: var(--main-text);
     }
     .blockquote-footer {
-        color: var(--gray-600);
+        color: var(--gray-700);
     }
     .persona-insight {
         color: var(--gray-700);

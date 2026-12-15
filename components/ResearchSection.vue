@@ -42,7 +42,7 @@
                             <!-- Frame14 - image 2 -->
                             <!-- 圖片路徑：/public/images/reframe/imgImage2.png -->
                             <div class="image-2-wrapper">
-                                <img src="/images/reframe/interview-discuss.png" alt="discuss picture" class="img-fluid pointer" @click="openLightbox('images/reframe/interview-discuss.png', 'discuss picture')" />
+                                <img loading="lazy" decoding="async" src="/images/reframe/interview-discuss.webp" alt="discuss picture" class="img-fluid pointer" @click="openLightbox('/images/reframe/interview-discuss.webp', 'discuss picture')" />
                             </div>
                         </div>
 
@@ -50,7 +50,7 @@
                             <!-- Frame14 - image 1 -->
                             <!-- 圖片路徑：/public/images/reframe/imgImage1.png -->
                             <div class="image-1-wrapper">
-                                <img src="/public/images/reframe/interview-question.png" alt="question picture" class="img-fluid pointer" @click="openLightbox('images/reframe/interview-question.png', 'question picture')" />
+                                <img loading="lazy" decoding="async" src="/images/reframe/interview-question.webp" alt="question picture" class="img-fluid pointer" @click="openLightbox('/images/reframe/interview-question.webp', 'question picture')" />
                             </div>
                         </div>
                     </div>
@@ -62,7 +62,7 @@
                     <PersonaCard
                         title="初學者（剛接觸健身的新手）"
                         :description="`許多剛入門的使用者表示，他們雖然明白飲食紀錄的重要性，但當現有 App 操作複雜、資料庫不完整時，就會失去動力。即便有決心開始健身，他們仍感到「資訊太多、起點太高」，不知道該從哪裡著手。`"
-                        img-src="images/reframe/interview1.png"
+                        img-src="images/reframe/interview1.webp"
                         img-alt="初學者示意圖"
                         quote="「我知道該怎麼做，但太麻煩我就懶得記。如果能『拍一下就知道』，我一定每天都會記錄。」"
                         quote-author="受訪者"
@@ -73,7 +73,7 @@
                     <PersonaCard
                         title="有運動基礎者（持續訓練中）"
                         :description="`這類使用者通常已具備一定訓練經驗，對飲食與訓練的觀念也較完整。然而他們最大的困擾在於「維持」。繁瑣的手動輸入、缺乏即時回饋，讓他們在過程中失去動力。他們希望 App 能自動化記錄，並提供能量消耗與身體變化的多面向回饋，讓努力可視化。`"
-                        img-src="images/reframe/interview2.png"
+                        img-src="images/reframe/interview2.webp"
                         img-alt="有運動基礎者示意圖"
                         quote="「我會記錄，但很難堅持。外食資訊不透明、計算麻煩，就會漸漸放棄。」"
                         quote-author="受訪者"
@@ -85,7 +85,7 @@
                     <PersonaCard
                         title="健身老手（進階與熱衷訓練者）"
                         :description="`對於進階使用者而言，訓練與飲食已成日常習慣，但他們追求的是「效率」與「優化」。他們希望系統能根據目標自動調整計畫，靈活因應時間、設備與體能狀況，甚至能客製化建議。太僵化或過於制式的規劃，反而降低使用意願。`"
-                        img-src="images/reframe/interview3.png"
+                        img-src="images/reframe/interview3.webp"
                         img-alt="健身老手示意圖"
                         quote="「我想更精準追蹤數據，但每天算營養素太花時間。希望能有一個幫我省時又能掌控細節的工具。」"
                         quote-author="受訪者"
@@ -115,16 +115,16 @@
                 <!-- Frame27 圖片排列：請把實際檔放 /public/images/reframe/ -->
                 <div class="row g-2 mt-5 justify-content-center">
                     <div class="col-12 col-md-6 col-lg-3 row justify-content-center mb-4">
-                        <img src="/images/reframe/journey-map1.jpg" alt="企劃書1" class="img-fluid pointer" @click="openLightbox('/images/reframe/journey-map1.jpg', '企劃書1')" />
+                        <img loading="lazy" decoding="async" src="/images/reframe/journey-map1.webp" alt="企劃書1" class="img-fluid pointer" @click="openLightbox('/images/reframe/journey-map1.webp', '企劃書1')" />
                     </div>
                     <div class="col-12 col-md-6 col-lg-3 row justify-content-center mb-4">
-                        <img src="/images/reframe/journey-map2.jpg" alt="企劃書2" class="img-fluid pointer" @click="openLightbox('/images/reframe/journey-map2.jpg', '企劃書2')" />
+                        <img loading="lazy" decoding="async" src="/images/reframe/journey-map2.webp" alt="企劃書2" class="img-fluid pointer" @click="openLightbox('/images/reframe/journey-map2.webp', '企劃書2')" />
                     </div>
                     <div class="col-12 col-md-6 col-lg-3 row justify-content-center mb-4">
-                        <img src="/images/reframe/journey-map3.jpg" alt="企劃書3" class="img-fluid pointer" @click="openLightbox('/images/reframe/journey-map3.jpg', '企劃書3')" />
+                        <img loading="lazy" decoding="async" src="/images/reframe/journey-map3.webp" alt="企劃書3" class="img-fluid pointer" @click="openLightbox('/images/reframe/journey-map3.webp', '企劃書3')" />
                     </div>
                     <div class="col-12 col-md-6 col-lg-3 row justify-content-center mb-4">
-                        <img src="/images/reframe/matrix.png" alt="影響成本矩陣" class="img-fluid pointer" @click="openLightbox('/images/reframe/matrix.png', '影響成本矩陣')" />
+                        <img loading="lazy" decoding="async" src="/images/reframe/matrix.webp" alt="影響成本矩陣" class="img-fluid pointer" @click="openLightbox('/images/reframe/matrix.webp', '影響成本矩陣')" />
                     </div>
                 </div>
             </div>

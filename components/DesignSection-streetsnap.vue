@@ -63,7 +63,7 @@
         margin-top: 64px;
     }
     .temp a {
-        color: var(--main-700);
+        color: var(--main-text);
         text-decoration: underline;
     }
 </style>

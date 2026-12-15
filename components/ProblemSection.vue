@@ -83,7 +83,7 @@
         color: var(--gray-800);
     }
     .problem-intro-container p span {
-        color: var(--main-700);
+        color: var(--main-text);
     }
 
     @media (max-width: 768px) {

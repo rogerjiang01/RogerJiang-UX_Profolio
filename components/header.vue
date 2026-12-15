@@ -4,7 +4,7 @@
             <div class="container-fluid container">
                 <!-- ✅ LOGO：導向首頁（圖片放在 /public/images/LOGO.svg） -->
                 <NuxtLink class="navbar-brand" to="/">
-                    <img src="/images/LOGO.svg" alt="Reframe Logo" />
+                    <img src="/images/LOGO.svg" alt="Roger Jiang 首頁" />
                 </NuxtLink>
 
                 <button ref="togglerEl" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">

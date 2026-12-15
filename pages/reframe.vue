@@ -21,6 +21,8 @@
     import DesignSection from "~/components/DesignSection.vue";
     import FinalSection from "~/components/FinalSection.vue";
 
+    usePageMeta({ title: "Reframe", description: "為重視健康與體態者設計的一站式 App，讓健身與飲食控制更直覺、更能持續。", image: "/og/reframe.jpg", path: "/reframe" });
+
     definePageMeta({
         // 你可以在這加入 meta 等
     });

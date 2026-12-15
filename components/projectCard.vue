@@ -2,7 +2,7 @@
 <template>
     <div :class="['project-card', variantClass]">
         <div class="project-image" v-if="image">
-            <img :src="image" :alt="title" />
+            <img loading="lazy" decoding="async" :src="image" :alt="title" />
         </div>
         <div class="project-info">
             <h3 class="project-title">{{ title }}</h3>
