@@ -30,7 +30,7 @@
 <style scoped>
     .copyright {
         font-size: 14px;
-        color: var(--gray-600);
+        color: var(--gray-700);
     }
     .social-icon {
         width: 32px;

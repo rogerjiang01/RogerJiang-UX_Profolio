@@ -15,13 +15,14 @@ export default defineNuxtConfig({
 
     app: {
         head: {
-            title: "Roger Jiang - UX Designer Portfolio",
+            htmlAttrs: { lang: "zh-Hant-TW" },
+            title: "Roger Jiang｜作品集",
             meta: [
                 { charset: "utf-8" },
                 { name: "viewport", content: "width=device-width, initial-scale=1" },
                 {
                     name: "description",
-                    content: "Roger Jiang — UX Designer portfolio",
+                    content: "Roger Jiang 的設計作品集",
                 },
             ],
             link: [

@@ -2,7 +2,7 @@
     <section class="case-hero" role="banner" aria-label="Hero: Reframe">
         <!-- 背景圖層（遮罩 / 背景圖） -->
         <div class="case-hero__background" aria-hidden="true">
-            <img class="case-hero__bg-img" src="/public/images/reframe/reframe_hero.png" alt="" />
+            <img class="case-hero__bg-img" src="/images/reframe/reframe_hero.webp" alt="" />
             <div class="overlay"></div>
         </div>
 
@@ -11,21 +11,21 @@
             <div class="case-hero__content">
                 <div class="case-hero__text">
                     <div class="case-hero__title">
-                        <img class="textShadow" src="/public/images/reframe/Reframe_logo_w.svg" alt="" />
+                        <img class="textShadow" src="/images/reframe/Reframe_logo_w.svg" alt="" />
                         <h1 class="textShadow">Reframe</h1>
                     </div>
                     <p class="case-hero__subtitle textShadow">一站式健身飲食控制整合App</p>
                 </div>
 
                 <div class="case-hero__mockup">
-                    <img class="case-hero__mockup-img" src="/public/images/reframe/Reframe_mockup2.png" alt="Reframe mockup" />
-                    <img class="case-hero__mockup-img-mobile" src="/public/images/reframe/Reframe_mockup2_mobile.png" alt="Reframe mockup" />
+                    <img class="case-hero__mockup-img" src="/images/reframe/Reframe_mockup2.png" alt="Reframe mockup" />
+                    <img class="case-hero__mockup-img-mobile" src="/images/reframe/Reframe_mockup2_mobile.webp" alt="Reframe mockup" />
                 </div>
             </div>
         </div>
         <!-- 向下箭頭（可綁 scroll 事件） -->
         <button class="case-hero__arrow" type="button" aria-label="Scroll to next section" @click="scrollToProblem">
-            <img src="/public/images/reframe/arrow-down.svg" alt="" />
+            <img src="/images/reframe/arrow-down.svg" alt="" />
         </button>
     </section>
 </template>

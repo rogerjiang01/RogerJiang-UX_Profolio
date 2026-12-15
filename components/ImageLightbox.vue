@@ -6,7 +6,7 @@
             <!-- 內容容器 -->
             <div class="lightbox-container" ref="container" @click.stop>
                 <!-- 圖片（或 slot 讓父元可替換成 video 等） -->
-                <img v-if="image" :src="image" :alt="alt" class="lightbox-image" />
+                <img loading="lazy" decoding="async" v-if="image" :src="image" :alt="alt" class="lightbox-image" />
 
                 <!-- 可選左/右切換（若你有多張可做延伸） -->
             </div>
@@ -25,7 +25,7 @@
 
     const props = defineProps({
         show: { type: Boolean, default: false },
-        image: { type: String, default: "" }, // e.g. "/images/reframe/example1-2.png"
+        image: { type: String, default: "" }, // e.g. "/images/reframe/example1-2.webp"
         alt: { type: String, default: "" },
         ariaLabel: { type: String, default: "Image lightbox" },
     });

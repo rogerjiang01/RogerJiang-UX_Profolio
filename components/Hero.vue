@@ -18,10 +18,6 @@
                     <p class="project-text">
                         <span>過去有</span>
                         <span class="project-bold">
-                            <NuxtLink @click="trackProjectClick('streetsnap')" class="case-link" to="/streetsnap">StreetSnap</NuxtLink>
-                        </span>
-                        、
-                        <span class="project-bold">
                             <NuxtLink @click="trackProjectClick('interior')" class="case-link" to="/interior">Interior切版練習</NuxtLink>
                         </span>
                         與
@@ -49,13 +45,13 @@
             <div class="portrait-container">
                 <div class="portrait-frame">
                     <div class="portrait-image">
-                        <img src="/images/portrait.png" alt="Roger Jiang portrait" />
+                        <img src="/images/portrait.webp" alt="Roger Jiang portrait" />
                     </div>
                 </div>
 
                 <!-- <div class="portrait-decoration">
                     <div class="logo-overlay">
-                        <img src="/public/images/LOGO2.svg" alt="" />
+                        <img src="/images/LOGO2.svg" alt="" />
                     </div>
                 </div> -->
             </div>
@@ -137,7 +133,7 @@
 
     .intro .project-bold .case-link,
     .intro .about-text .about-link {
-        color: var(--main-700);
+        color: var(--main-text);
         text-decoration: none;
         font-weight: 600;
         padding: 2px 4px;

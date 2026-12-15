@@ -9,6 +9,8 @@ html {
     --main-700: #0f8ca0;
     --main-500: #33a6b8;
     --main-300: #74c8d5;
+    /* 文字用的主色：在白底對比 4.9:1，符合 WCAG AA；--main-700 / --main-500 留給圖示、邊框與大面積色塊 */
+    --main-text: #0b7c8e;
 
     /* Core */
     --white: #ffffff;
@@ -208,7 +210,7 @@ ol {
 }
 
 #Header .navbar .nav-item .nav-link:hover {
-    color: var(--main-700);
+    color: var(--main-text);
 }
 
 /* Social Links (Hero & footer)*/

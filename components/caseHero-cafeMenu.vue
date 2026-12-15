@@ -2,7 +2,7 @@
     <section class="case-hero" role="banner" aria-label="Hero: Reframe">
         <!-- 背景圖層（遮罩 / 背景圖） -->
         <div class="case-hero__background" aria-hidden="true">
-            <img class="case-hero__bg-img" src="/public/images/cafe-menu/hero-cafe.jpg" alt="" />
+            <img class="case-hero__bg-img" src="/images/cafe-menu/hero-cafe.webp" alt="" />
             <div class="overlay"></div>
         </div>
 
@@ -11,21 +11,21 @@
             <div class="case-hero__content">
                 <div class="case-hero__text">
                     <div class="case-hero__title">
-                        <img class="textShadow" src="/public/images/cafe-menu/logo-sit_tsai.svg" alt="" />
+                        <img class="textShadow" src="/images/cafe-menu/logo-sit_tsai.svg" alt="" />
                         <!-- <h1 class="textShadow">Reframe</h1> -->
                     </div>
-                    <img class="case-hero__subtitle" src="/public/images/cafe-menu/caseHeroText.png" alt="" />
+                    <img class="case-hero__subtitle" src="/images/cafe-menu/caseHeroText.png" alt="" />
                 </div>
 
                 <div class="case-hero__mockup">
-                    <img class="case-hero__mockup-img" src="/public/images/cafe-menu/menu_final1.png" alt="cafe menu mockup" />
-                    <img class="case-hero__mockup-img-mobile" src="/public/images/cafe-menu/menu_final_mobile.png" alt="cafe menu mockup" />
+                    <img class="case-hero__mockup-img" src="/images/cafe-menu/menu_final1.webp" alt="cafe menu mockup" />
+                    <img class="case-hero__mockup-img-mobile" src="/images/cafe-menu/menu_final_mobile.webp" alt="cafe menu mockup" />
                 </div>
             </div>
         </div>
         <!-- 向下箭頭（可綁 scroll 事件） -->
         <button class="case-hero__arrow" type="button" aria-label="Scroll to next section" @click="scrollToSituation">
-            <img src="/public/images/reframe/arrow-down.svg" alt="" />
+            <img src="/images/reframe/arrow-down.svg" alt="" />
         </button>
     </section>
 </template>

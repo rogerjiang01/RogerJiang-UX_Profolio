@@ -12,6 +12,8 @@
 
 <script setup>
     import Working from "~/components/Working.vue";
+
+    usePageMeta({ title: "Interior 切版練習", description: "使用 HTML 與 CSS3 的網站切版練習。", image: "/og/interior.jpg", path: "/interior" });
 </script>
 
 <style scoped>
@@ -29,7 +31,7 @@
         margin-top: 40px;
     }
     .link-togo a {
-        color: var(--main-700);
+        color: var(--main-text);
         font-family: var(--ff-sans);
         font-size: var(--tw-p-size);
         font-weight: var(--tw-p-weight);

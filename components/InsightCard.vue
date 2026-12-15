@@ -3,7 +3,7 @@
         <div class="insight-card__media">
             <!-- 圖片 + 標題 -->
             <div class="insight-card__title">
-                <img :src="img" :alt="alt" class="insight-card__image" />
+                <img loading="lazy" decoding="async" :src="img" :alt="alt" class="insight-card__image" />
             </div>
 
             <!-- 內文 -->
@@ -56,6 +56,6 @@
     }
 
     .insight-card__insight {
-        color: var(--main-500);
+        color: var(--main-text);
     }
 </style>

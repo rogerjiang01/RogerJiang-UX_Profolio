@@ -10,15 +10,15 @@
                     <span>以「木質感」作為視覺主軸</span>
                     ，並選擇具有手寫感的字體來呼應咖啡廳的溫度與人情味。
                 </p>
-                <ScrollRevealImage src="/images/cafe-menu/action-image.jpg" alt="蒔在咖啡店內裝潢照片" custom-class="action-image" />
+                <ScrollRevealImage src="/images/cafe-menu/action-image.webp" alt="蒔在咖啡店內裝潢照片" custom-class="action-image" />
             </div>
         </div>
         <article class="design-process">
             <div class="process-container container">
                 <p>與店主討論，確認菜單最終將以「木製底板＋印刷紙張」的形式呈現，因此我需專注於版面佈局、色彩設定與視覺風格是否與木質載體協調一致。</p>
                 <div class="process-img wood-board">
-                    <img src="/public/images/cafe-menu/wood-board1.jpg" alt="木製底板圖片1" />
-                    <img src="/public/images/cafe-menu/wood-board2.jpg" alt="木製底板圖片2" />
+                    <img loading="lazy" decoding="async" src="/images/cafe-menu/wood-board1.jpg" alt="木製底板圖片1" />
+                    <img loading="lazy" decoding="async" src="/images/cafe-menu/wood-board2.jpg" alt="木製底板圖片2" />
                 </div>
             </div>
             <div class="process-container container">
@@ -28,8 +28,8 @@
                     ，確保消費者能在第一眼就快速理解內容。完成初版排版後，我與店主逐項確認內容與位置，建立後續視覺設計的基礎。
                 </p>
                 <div class="process-img menu-shadow">
-                    <img src="/public/images/cafe-menu/typesetting1.png" alt="排版過程圖片1" />
-                    <img src="/public/images/cafe-menu/typesetting2.png" alt="排版過程圖片2" />
+                    <img loading="lazy" decoding="async" src="/images/cafe-menu/typesetting1.webp" alt="排版過程圖片1" />
+                    <img loading="lazy" decoding="async" src="/images/cafe-menu/typesetting2.webp" alt="排版過程圖片2" />
                 </div>
             </div>
             <div class="process-container container">
@@ -39,8 +39,8 @@
                     ，也讓翻閱過程更直覺。這個想法源自我在排列文字內容時，觀察到分類資訊如果能提前呈現，就能讓使用者更快找到目標品項。
                 </p>
                 <div class="process-img menu-shadow">
-                    <img src="/public/images/cafe-menu/nice_touch1.png" alt="設計小巧思圖片1" />
-                    <img src="/public/images/cafe-menu/nice_touch2.png" alt="設計小巧思圖片2" />
+                    <img loading="lazy" decoding="async" src="/images/cafe-menu/nice_touch1.webp" alt="設計小巧思圖片1" />
+                    <img loading="lazy" decoding="async" src="/images/cafe-menu/nice_touch2.webp" alt="設計小巧思圖片2" />
                 </div>
             </div>
             <div class="process-container container">
@@ -50,9 +50,9 @@
                     。
                 </p>
                 <div class="process-img menu-shadow">
-                    <img src="/public/images/cafe-menu/color-select1.png" alt="顏色挑選圖片1" />
-                    <img src="/public/images/cafe-menu/color-select2.png" alt="顏色挑選圖片2" />
-                    <img src="/public/images/cafe-menu/color-select3.png" alt="顏色挑選圖片3" />
+                    <img loading="lazy" decoding="async" src="/images/cafe-menu/color-select1.webp" alt="顏色挑選圖片1" />
+                    <img loading="lazy" decoding="async" src="/images/cafe-menu/color-select2.webp" alt="顏色挑選圖片2" />
+                    <img loading="lazy" decoding="async" src="/images/cafe-menu/color-select3.webp" alt="顏色挑選圖片3" />
                 </div>
             </div>
         </article>
@@ -64,10 +64,10 @@
                     ，在圖示上我選用手繪感的風格，讓整體菜單的調性更加一致。與店主討論後確定這個版本是最終版，並且將攜帶這個檔案前往印刷。
                 </p>
                 <div class="final-images menu-shadow">
-                    <ScrollRevealImage src="/images/cafe-menu/menu_final1.png" alt="最終版菜單圖片1" custom-class="final-img" />
-                    <ScrollRevealImage src="/images/cafe-menu/menu_final2.png" alt="最終版菜單圖片2" custom-class="final-img" />
-                    <ScrollRevealImage src="/images/cafe-menu/menu_final3.png" alt="最終版菜單圖片3" custom-class="final-img" />
-                    <ScrollRevealImage src="/images/cafe-menu/menu_final4.png" alt="最終版菜單圖片4" custom-class="final-img" />
+                    <ScrollRevealImage src="/images/cafe-menu/menu_final1.webp" alt="最終版菜單圖片1" custom-class="final-img" />
+                    <ScrollRevealImage src="/images/cafe-menu/menu_final2.webp" alt="最終版菜單圖片2" custom-class="final-img" />
+                    <ScrollRevealImage src="/images/cafe-menu/menu_final3.webp" alt="最終版菜單圖片3" custom-class="final-img" />
+                    <ScrollRevealImage src="/images/cafe-menu/menu_final4.webp" alt="最終版菜單圖片4" custom-class="final-img" />
                 </div>
             </div>
         </article>

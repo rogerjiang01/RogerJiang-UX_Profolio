@@ -63,15 +63,15 @@
                     </li>
                 </ul>
                 <div class="row align-items-center g-4 mb-5">
-                    <div class="col-12 col-md-6"><img src="/images/streetsnap/affinity-mapping1.png" alt="affinity map" class="img-fluid pointer" @click="openLightbox('/images/streetsnap/affinity-mapping1.png', 'affinity map')" /></div>
-                    <div class="col-12 col-md-6"><img src="/images/streetsnap/affinity-mapping2.png" alt="affinity map 2" class="img-fluid pointer" @click="openLightbox('/images/streetsnap/affinity-mapping2.png', 'affinity map 2')" /></div>
+                    <div class="col-12 col-md-6"><img loading="lazy" decoding="async" src="/images/streetsnap/affinity-mapping1.webp" alt="affinity map" class="img-fluid pointer" @click="openLightbox('/images/streetsnap/affinity-mapping1.webp', 'affinity map')" /></div>
+                    <div class="col-12 col-md-6"><img loading="lazy" decoding="async" src="/images/streetsnap/affinity-mapping2.webp" alt="affinity map 2" class="img-fluid pointer" @click="openLightbox('/images/streetsnap/affinity-mapping2.webp', 'affinity map 2')" /></div>
                 </div>
 
                 <!-- Persona 卡片（使用可重用的 PersonaCard）-->
                 <div class="personas mb-5">
-                    <PersonaCard title="失去目標的初階街拍者" :description="`剛接觸到街拍，身邊沒有拍照的朋友，想找新的街拍地點但網路資訊零碎且重複。希望能拍到不同風格作品。`" img-src="/images/streetsnap/persona.png" img-alt="林雯" quote="「我不知道接下來還可以去哪裡拍照，網路上的資料好少又好不準確。」" userStory="身為初階接拍攝影師，我需要更容易的找到合適的街拍地點，這樣我就能讓攝影作品更加豐富" />
+                    <PersonaCard title="失去目標的初階街拍者" :description="`剛接觸到街拍，身邊沒有拍照的朋友，想找新的街拍地點但網路資訊零碎且重複。希望能拍到不同風格作品。`" img-src="/images/streetsnap/persona.webp" img-alt="林雯" quote="「我不知道接下來還可以去哪裡拍照，網路上的資料好少又好不準確。」" userStory="身為初階接拍攝影師，我需要更容易的找到合適的街拍地點，這樣我就能讓攝影作品更加豐富" />
 
-                    <PersonaCard title="創作低潮的專業攝影師" :description="`攝影是熱情的出口，但近期感到停滯，回顧這陣子的照片覺得自己正在走下坡，找不到攝影靈感與方向。`" img-src="/images/streetsnap/persona2.png" img-alt="林雯" quote="「有很多時候我完全不想碰相機。…動機不是永續資源，會枯竭。」" userStory="身為一名渴望突破的街拍攝影師，我希望嘗試回顧過去的照片，從中找到屬於自己的新風格，這樣我就能持續創作並享受攝影的樂趣。" :reverse="true" />
+                    <PersonaCard title="創作低潮的專業攝影師" :description="`攝影是熱情的出口，但近期感到停滯，回顧這陣子的照片覺得自己正在走下坡，找不到攝影靈感與方向。`" img-src="/images/streetsnap/persona2.webp" img-alt="林雯" quote="「有很多時候我完全不想碰相機。…動機不是永續資源，會枯竭。」" userStory="身為一名渴望突破的街拍攝影師，我希望嘗試回顧過去的照片，從中找到屬於自己的新風格，這樣我就能持續創作並享受攝影的樂趣。" :reverse="true" />
                 </div>
             </div>
         </article>
@@ -103,10 +103,10 @@
 
                     <div class="row g-2 mt-5 justify-content-center">
                         <div class="col-12 col-md-6 row justify-content-center mb-4">
-                            <img src="/images/streetsnap/journey-map1.png" alt="企劃書1" class="img-fluid pointer" @click="openLightbox('/images/streetsnap/journey-map1.png', '企劃書1')" />
+                            <img loading="lazy" decoding="async" src="/images/streetsnap/journey-map1.webp" alt="企劃書1" class="img-fluid pointer" @click="openLightbox('/images/streetsnap/journey-map1.webp', '企劃書1')" />
                         </div>
                         <div class="col-12 col-md-6 row justify-content-center mb-4">
-                            <img src="/images/streetsnap/journey-map2.png" alt="企劃書2" class="img-fluid pointer" @click="openLightbox('/images/streetsnap/journey-map2.png', '企劃書2')" />
+                            <img loading="lazy" decoding="async" src="/images/streetsnap/journey-map2.webp" alt="企劃書2" class="img-fluid pointer" @click="openLightbox('/images/streetsnap/journey-map2.webp', '企劃書2')" />
                         </div>
                     </div>
                 </div>
@@ -119,13 +119,13 @@
 
                 <!-- 可橫向滑動的卡片列 -->
                 <div ref="track" class="MVP-card-track" :style="{ paddingLeft: trackPadding + 'px', scrollPaddingLeft: trackPadding + 'px' }">
-                    <mvpCard img="images/streetsnap/mvp-inspiration.png" img-alt="mvp-1" eyebrow="Feature 01" title="靈感任務圖卡" :description="['結合遊戲化機制，系統隨機指派如「夕陽剪影」、「尋找紅色的物體」等具體任務。', '透過「限制」來激發創意，讓使用者不再漫無目的，而是帶著「破關」的心態上街。']" />
+                    <mvpCard img="images/streetsnap/mvp-inspiration.webp" img-alt="mvp-1" eyebrow="Feature 01" title="靈感任務圖卡" :description="['結合遊戲化機制，系統隨機指派如「夕陽剪影」、「尋找紅色的物體」等具體任務。', '透過「限制」來激發創意，讓使用者不再漫無目的，而是帶著「破關」的心態上街。']" />
 
-                    <mvpCard img="images/streetsnap/mvp-map.png" img-alt="mvp-2" eyebrow="Feature 02" title="街拍地圖" :description="['這不僅是導航，而是「靈感地圖」。地圖上可顯示篩選後的照片及其位置，並結合任務圖卡。', '解決「去哪拍」的焦慮，同時提供當地的拍攝範例作為參考。']" />
+                    <mvpCard img="images/streetsnap/mvp-map.webp" img-alt="mvp-2" eyebrow="Feature 02" title="街拍地圖" :description="['這不僅是導航，而是「靈感地圖」。地圖上可顯示篩選後的照片及其位置，並結合任務圖卡。', '解決「去哪拍」的焦慮，同時提供當地的拍攝範例作為參考。']" />
 
-                    <mvpCard img="images/streetsnap/mvp-filter.png" img-alt="mvp-3" eyebrow="Feature 03" title="作品瀏覽" :description="['建立基於「攝影要素」的篩選機制，並具備自動推播與推薦功能。', '讓使用者能針對特定風格、技巧、構圖，進行針對性的觀摩學習。']" />
+                    <mvpCard img="images/streetsnap/mvp-filter.webp" img-alt="mvp-3" eyebrow="Feature 03" title="作品瀏覽" :description="['建立基於「攝影要素」的篩選機制，並具備自動推播與推薦功能。', '讓使用者能針對特定風格、技巧、構圖，進行針對性的觀摩學習。']" />
 
-                    <mvpCard img="images/streetsnap/mvp-portfolio.png" img-alt="mvp-4" eyebrow="Feature 04" title="個人攝影集" :description="['提供自由的分類與排版功能，讓作品如個人攝影集呈現。', '讓 App 不只是工具，而是攝影師的「數位策展廳」，滿足自我實現的需求。']" />
+                    <mvpCard img="images/streetsnap/mvp-portfolio.webp" img-alt="mvp-4" eyebrow="Feature 04" title="個人攝影集" :description="['提供自由的分類與排版功能，讓作品如個人攝影集呈現。', '讓 App 不只是工具，而是攝影師的「數位策展廳」，滿足自我實現的需求。']" />
                 </div>
                 <div class="container">
                     <div class="MVP-nav">

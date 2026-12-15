@@ -1,7 +1,7 @@
 <template>
     <section class="working" role="status" aria-live="polite">
         <!-- 圖片位置：/public/images/working.svg -->
-        <img :src="imgSrc" :alt="imgAlt" class="working__img" />
+        <img loading="lazy" decoding="async" :src="imgSrc" :alt="imgAlt" class="working__img" />
 
         <h4 class="working__title">{{ title }}</h4>
         <p class="working__desc">{{ description }}</p>

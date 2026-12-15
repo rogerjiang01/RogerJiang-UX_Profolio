@@ -2,7 +2,7 @@
     <section id="About_me">
         <div class="about-container container">
             <div class="about-img">
-                <img src="/images/about_me.jpg" alt="Portrait" />
+                <img src="/images/about_me.webp" alt="Portrait" />
             </div>
             <div class="about-text">
                 <h3 class="about-title">Hi，我是Roger 👋</h3>
@@ -31,6 +31,8 @@
 </template>
 
 <script setup>
+    usePageMeta({ title: "關於我", description: "Roger Jiang 的背景、工作方式與聯絡方式。", image: "/og/about.jpg", path: "/about" });
+
     const trackResumeClick = () => {
         useTrackEvent("select_content", {
             content_type: "resume_link",
@@ -59,7 +61,7 @@
         /* gap: 12px; */
     }
     .about-description strong {
-        color: var(--main-700);
+        color: var(--main-text);
     }
 
     .resume {
@@ -74,7 +76,7 @@
         border-radius: 8px;
         border: 1px solid var(--main-500);
         text-decoration: none;
-        color: var(--main-500);
+        color: var(--main-text);
         font-family: var(--ff-sans);
         font-size: 14px;
         transition: all 0.2s ease;
@@ -83,7 +85,7 @@
     }
 
     .resume-btn:hover {
-        background-color: var(--main-500);
+        background-color: var(--main-text);
         color: var(--white);
     }
 
