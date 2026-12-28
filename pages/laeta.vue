@@ -11,7 +11,7 @@
 
         <design-section />
 
-        <!-- 「成品展示」（FinalSection-laeta.vue）等文字確認後再放這裡 -->
+        <final-section />
 
         <process-section />
 
@@ -26,6 +26,7 @@
     import ResearchSection from "~/components/ResearchSection-laeta.vue";
     import EventsSection from "~/components/EventsSection-laeta.vue";
     import DesignSection from "~/components/DesignSection-laeta.vue";
+    import FinalSection from "~/components/FinalSection-laeta.vue";
     import ProcessSection from "~/components/ProcessSection-laeta.vue";
     import ReflectionSection from "~/components/ReflectionSection-laeta.vue";
 </script>
