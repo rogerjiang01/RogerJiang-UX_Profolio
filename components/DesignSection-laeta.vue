@@ -44,8 +44,8 @@
 
     const screens = [
         { src: "/images/laeta/stopwatch_countdown.png", alt: "碼錶畫面：倒數" },
-        { src: "/images/laeta/stopwatch_pouring.png", alt: "碼錶畫面：注水中" },
         { src: "/images/laeta/stopwatch_paused.png", alt: "碼錶畫面：停水中" },
+        { src: "/images/laeta/stopwatch_pouring.png", alt: "碼錶畫面：注水中" },
     ];
 
     const lightboxOpen = ref(false);
