@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="iTrader">
+  <rect width="1200" height="800" fill="#1c2733"/>
+  <g fill="none" stroke="#74c8d5" stroke-opacity="0.35" stroke-width="2">
+    <rect x="720" y="170" width="320" height="460"/>
+    <line x1="720" y1="250" x2="1040" y2="250"/>
+    <line x1="720" y1="330" x2="1040" y2="330"/>
+    <line x1="720" y1="410" x2="1040" y2="410"/>
+    <line x1="720" y1="490" x2="1040" y2="490"/>
+  </g>
+  <text x="750" y="222" fill="#74c8d5" font-family="Noto Sans TC, sans-serif" font-size="26">1 委託方式</text>
+  <text x="750" y="302" fill="#74c8d5" font-family="Noto Sans TC, sans-serif" font-size="26">2 價格</text>
+  <text x="750" y="382" fill="#74c8d5" font-family="Noto Sans TC, sans-serif" font-size="26">3 送出</text>
+  <text x="140" y="380" fill="#ffffff" font-family="Inter, sans-serif" font-size="110">iTrader</text>
+  <text x="144" y="450" fill="#ffffff" fill-opacity="0.85" font-family="Noto Sans TC, sans-serif" font-size="34">從下單動線重新設計下單匣</text>
+</svg>

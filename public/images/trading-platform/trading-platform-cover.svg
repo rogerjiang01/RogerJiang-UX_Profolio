@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="交易平台的視窗與分頁">
+  <rect width="1200" height="800" fill="#24303a"/>
+  <g fill="none" stroke="#74c8d5" stroke-opacity="0.4" stroke-width="2">
+    <rect x="700" y="180" width="200" height="200"/>
+    <rect x="920" y="180" width="160" height="200"/>
+    <rect x="700" y="400" width="380" height="200"/>
+    <line x1="700" y1="220" x2="900" y2="220"/>
+    <line x1="760" y1="180" x2="760" y2="220"/>
+    <line x1="820" y1="180" x2="820" y2="220"/>
+  </g>
+  <text x="140" y="370" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="88">交易平台</text>
+  <text x="144" y="440" fill="#ffffff" fill-opacity="0.85" font-family="Noto Sans TC, sans-serif" font-size="34">每個視窗裡要放哪些分頁</text>
+</svg>
