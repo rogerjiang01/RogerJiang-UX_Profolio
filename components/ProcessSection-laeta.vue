@@ -3,7 +3,7 @@
         <div class="container">
             <!-- 章節標題與內文（同 DesignSection） -->
             <div class="process-title-container">
-                <h3 id="process-title" class="process-title">一個人怎麼把它做出來 Process</h3>
+                <h3 id="process-title" class="process-title">我如何獨立開發 Laeta</h3>
                 <p class="lead">Laeta 從設計到程式都是我帶著 AI 完成的。我在Claude 的 Project 中請AI聊天室建立一系列規則與文件，並指派其作為產品經理與專案經理，並且使用Claude Code進行開發。一開始我發現自己花很多時間在不同工具之間轉貼文字，於是用 FigJam 把整個開發流程畫成泳道圖，一個節點一個節點檢查：這一步的理由是什麼？有沒有作用？能不能提早，或自動化交給程式處理？</p>
                 <p class="lead">調整之後，每一輪我要手動轉貼的次數從 2 次降到 0 次，同時進行的工作也從一次一件變成最多三件。例如拍豆袋辨識功能，API、畫面和辨識準確度的驗證是同時進行的。現在我在手機上就能下指令和驗收。</p>
             </div>
