@@ -2,7 +2,11 @@
     <section class="case-hero" role="banner" aria-label="Hero: Laeta">
         <!-- 背景圖層（遮罩 / 背景圖） -->
         <div class="case-hero__background" aria-hidden="true">
-            <img class="case-hero__bg-img" src="/public/images/laeta/laeta_hero.jpg" alt="" />
+            <!-- 手機和直式平板用另一張構圖 -->
+            <picture>
+                <source media="(max-width: 768px)" srcset="/images/laeta/laeta_hero_mobile.jpg" />
+                <img class="case-hero__bg-img" src="/images/laeta/laeta_hero.jpg" alt="" />
+            </picture>
             <div class="overlay"></div>
         </div>
 
