@@ -20,9 +20,9 @@
         { title: "總覽", description: "本週目標、最近沖煮和累計紀錄集中在一頁，打開就能掌握最近的沖煮狀況。", imgSrc: "/images/laeta/final_overview.png" },
         { title: "沖煮碼錶", description: "點一下切換注水和停水，沖完按「填入紀錄」，每段時間就會帶進紀錄裡。", videoSrc: "/_videos/laeta/stopwatch.mp4" },
         { title: "沖煮結算", description: "儲存後直接和上一杯相比，看出粉重、水溫、研磨刻度和沖煮時間的差別。", videoSrc: "/_videos/laeta/brew_result.mp4" },
-        { title: "沖煮紀錄", description: "評分和五項主要參數直接列在卡片上，不用點進去就能比較每一杯。", imgSrc: "/images/laeta/final_records.png" },
-        { title: "豆子收藏", description: "收集喝過的豆子，並顯示養豆天數，知道每包豆子放了多久。", imgSrc: "/images/laeta/final_beans.png" },
-        { title: "拍照填寫", description: "拍下豆袋就能填寫空白欄位，減少手動輸入。", videoSrc: "/_videos/laeta/bean_scan.mp4" },
+        { title: "沖煮列表", description: "評分和最重要的五項參數直接放在列表上，快速找到對應紀錄。", imgSrc: "/images/laeta/final_records.png" },
+        { title: "豆子列表", description: "收集喝過的豆子並且顯示養豆天數，掌握最佳賞味期間。", imgSrc: "/images/laeta/final_beans.png" },
+        { title: "豆袋辨識", description: "拍下豆袋即可透過影像辨識依照欄位填寫正確資訊。", videoSrc: "/_videos/laeta/bean_scan.mp4" },
     ];
 
     const lightboxOpen = ref(false);
