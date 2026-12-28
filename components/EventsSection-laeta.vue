@@ -35,8 +35,8 @@
             title: "二、測試者主動提到碼錶。",
             description: "9 月做易用性測試時，一位測試者在沒有任何提示下提到碼錶。他用碼錶的分圈來比喻：「它可以是順便幫我計時，然後不會是單純只是在填表格而已。」接著他說了一句我一直記得的話：",
             quote: "「我覺得如果要能持續使用，他要能創造一個我每次沖，我都會很想要把它打開的理由。」",
-            imgSrc: "/images/laeta/event_2_form.jpg",
-            imgAlt: "Laeta 新增紀錄畫面的器材欄位",
+            imgSrc: "/images/laeta/event_2_testing.jpg",
+            imgAlt: "測試者一邊手沖一邊使用 Laeta",
         },
         {
             title: "三、老闆實際試用後的回饋。",
