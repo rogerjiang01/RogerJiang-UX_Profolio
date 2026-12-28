@@ -11,7 +11,7 @@
 
         <design-section />
 
-        <!-- 「成品展示」等圖片到齊再放這裡 -->
+        <!-- 「成品展示」（FinalSection-laeta.vue）等文字確認後再放這裡 -->
 
         <process-section />
 
