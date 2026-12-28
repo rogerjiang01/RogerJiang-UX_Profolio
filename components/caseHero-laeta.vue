@@ -5,7 +5,7 @@
             <!-- 手機和直式平板用另一張構圖 -->
             <picture>
                 <source media="(max-width: 768px)" srcset="/images/laeta/laeta_hero_mobile.jpg" />
-                <img class="case-hero__bg-img" src="/images/laeta/laeta_hero.jpg" alt="" />
+                <img class="case-hero__bg-img" src="/images/laeta/laeta_hero_desktop.jpg" alt="" />
             </picture>
             <div class="overlay"></div>
         </div>

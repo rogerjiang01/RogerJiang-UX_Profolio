@@ -3,6 +3,7 @@
         <div class="problem-section-container container">
             <div class="problem-section__header">
                 <h3 id="problem-title">挑戰 The Challenge</h3>
+                <h3 class="problem-section__lead">紀錄每筆手沖參數的門檻高昂，以至於最後放棄紀錄，憑藉感覺去沖煮。</h3>
                 <p>角色｜獨立開發。研究、設計、前端到上線都由我負責</p>
             </div>
             <div class="problem-section__points">
