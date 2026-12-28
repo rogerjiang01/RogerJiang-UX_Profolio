@@ -22,7 +22,7 @@
         { title: "沖煮結算", description: "儲存後直接和上一杯相比，看出粉重、水溫、研磨刻度和沖煮時間的差別。", videoSrc: "/_videos/laeta/brew_result.mp4" },
         { title: "沖煮列表", description: "評分和最重要的五項參數直接放在列表上，快速找到對應紀錄。", imgSrc: "/images/laeta/final_records.png" },
         { title: "豆子列表", description: "收集喝過的豆子並且顯示養豆天數，掌握最佳賞味期間。", imgSrc: "/images/laeta/final_beans.png" },
-        { title: "豆袋辨識", description: "拍下豆袋即可透過影像辨識依照欄位填寫正確資訊。", videoSrc: "/_videos/laeta/bean_scan.mp4" },
+        { title: "豆袋辨識", description: "拍下豆袋即可透過影像辨識依照欄位填寫資訊。", videoSrc: "/_videos/laeta/bean_scan.mp4" },
     ];
 
     const lightboxOpen = ref(false);
