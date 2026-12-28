@@ -205,4 +205,12 @@
             height: auto;
         }
     }
+
+    /* 直式平板：縮小 mockup，Logo 才不會被 header 蓋住（寬度沿用 caseHero-streetsnap） */
+    @media (min-width: 577px) and (max-width: 768px) {
+        .case-hero__mockup .case-hero__mockup-img-mobile {
+            width: 75%;
+            margin: auto;
+        }
+    }
 </style>

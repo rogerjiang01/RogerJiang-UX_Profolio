@@ -42,6 +42,11 @@
     .problem-section__points {
         margin-top: 64px;
     }
+    .problem-section__points p {
+        font-size: var(--tw-h5-size);
+        font-weight: var(--tw-h5-weight);
+        line-height: var(--tw-h5-lineheight);
+    }
 
     .problem-intro {
         background-color: var(--gray-100, #f2f2f7);
