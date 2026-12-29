@@ -1,15 +1,13 @@
 <template>
     <div>
-        <section class="intro sample-column" @mouseover="follow" @focusin="follow" @mouseleave="hovered = null" @focusout="hovered = null">
+        <section class="intro sample-column">
             <h1 class="intro__name sample-rise"><span class="en">Roger Jiang</span><span class="en intro__role">UX Designer</span></h1>
-            <SamplePortraitPeek v-if="photo === 'peek'" class="intro__photo" />
-            <SamplePortraitWindows v-else-if="photo === 'windows'" class="intro__photo" />
-            <SamplePortraitLens v-else :active="active" @update:active="pinned = $event" class="intro__photo" />
+            <img class="intro__photo sample-rise" style="--i: 1" src="/images/portrait.png" alt="Roger Jiang portrait" width="1800" height="2400" />
 
             <!-- 每段寫在同一行，避免換行在標點前後產生空格；標題只在詞組之間換行 -->
-            <p class="intro__lead sample-rise" style="--i: 2"><span>近期獨立開發 <NuxtLink class="en" data-photo="laeta" :to="to('/sample/ming/laeta')">Laeta</NuxtLink>，</span><span><span>一款為手沖咖啡愛好者</span><span>設計的紀錄 <span class="en">App</span>。</span></span></p>
+            <p class="intro__lead sample-rise" style="--i: 2"><span>近期獨立開發 <NuxtLink class="en" to="/sample/ming/laeta">Laeta</NuxtLink>，</span><span><span>一款為手沖咖啡愛好者</span><span>設計的紀錄 <span class="en">App</span>。</span></span></p>
             <div class="intro__body sample-rise" style="--i: 3">
-                <p>過去曾參與 <NuxtLink data-photo="reframe" to="/reframe">Reframe</NuxtLink> 一站式健身飲食平台的設計專案，並完成 <NuxtLink data-photo="streetsnap" to="/streetsnap">StreetSnap</NuxtLink> 街頭攝影概念 App、<NuxtLink data-photo="cafe" to="/cafe_menu">蒔在</NuxtLink>咖啡廳菜單設計與 <NuxtLink data-photo="interior" to="/interior">Interior</NuxtLink> 網站切版練習。</p>
+                <p>過去曾參與 <NuxtLink to="/reframe">Reframe</NuxtLink> 一站式健身飲食平台的設計專案，並完成 <NuxtLink to="/streetsnap">StreetSnap</NuxtLink> 街頭攝影概念 App、<NuxtLink to="/cafe_menu">蒔在</NuxtLink>咖啡廳菜單設計與 <NuxtLink to="/interior">Interior</NuxtLink> 網站切版練習。</p>
                 <p>我喜歡從人與環境的互動中尋找設計的意義，設計出能真實地回應使用者生活的作品。<span class="nowrap">👉 <NuxtLink to="/about">關於我</NuxtLink></span></p>
                 <SampleSocialLinks />
             </div>
@@ -19,7 +17,7 @@
             <h2 class="work__title sample-column"><span class="en">Work</span></h2>
 
             <SampleReveal>
-                <SampleCaseCard title="Laeta" description="為手沖咖啡愛好者設計一款紀錄 App，在沖煮當下，用最小的摩擦力做到最精準的紀錄。" :link="to('/sample/ming/laeta')" layout="top">
+                <SampleCaseCard title="Laeta" description="為手沖咖啡愛好者設計一款紀錄 App，在沖煮當下，用最小的摩擦力做到最精準的紀錄。" link="/sample/ming/laeta" layout="top">
                     <div class="phones is-object">
                         <img src="/images/laeta/final_overview.png" alt="" width="600" height="1212" />
                         <video ref="video" src="/_videos/laeta/stopwatch.mp4" poster="/images/laeta/stopwatch_pouring.png" loop muted playsinline preload="metadata" aria-label="Laeta 碼錶" />
@@ -59,16 +57,6 @@
 <script setup>
     definePageMeta({ layout: "sample" });
 
-    const { photo, to } = useSample();
-
-    // 「跟著文字換」：滑過或用鍵盤移到自介裡的作品名，照片換成那件作品
-    const hovered = ref(null);
-    const pinned = ref("me"); // 點縮圖選的，滑開後會回到這張
-    const active = computed(() => hovered.value ?? pinned.value);
-    const follow = (e) => {
-        hovered.value = e.target.closest("[data-photo]")?.dataset.photo ?? null;
-    };
-
     // 不用 autoplay 屬性：開啟「減少動態效果」時停在封面圖，離開畫面就暫停
     const video = ref(null);
     let observer;
@@ -86,7 +74,7 @@
 <style scoped>
     .intro {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 480px;
+        grid-template-columns: minmax(0, 1fr) 360px;
         grid-template-areas: "name photo" "lead photo" "body photo";
         grid-template-rows: 1fr auto 1fr;
         column-gap: 64px;
@@ -114,6 +102,12 @@
     .intro__photo {
         grid-area: photo;
         align-self: center;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1800 / 1760; /* 裁掉去背圖上下的透明邊 */
+        object-fit: cover;
+        object-position: 50% 58%;
+        scale: -1 1; /* 沿用現有首頁的左右翻轉 */
     }
     .intro__lead {
         grid-area: lead;
@@ -238,7 +232,7 @@
     @media (max-width: 768px) {
         .intro {
             grid-template-columns: minmax(0, 1fr);
-            grid-template-areas: "name" "photo" "lead" "body";
+            grid-template-areas: "name" "lead" "body" "photo";
             grid-template-rows: none;
             padding: 24px 0 64px;
         }
@@ -247,7 +241,9 @@
             font-size: clamp(36px, 14vw, 64px);
         }
         .intro__photo {
-            margin-bottom: 32px;
+            justify-self: center;
+            width: min(320px, 100%);
+            margin-top: 32px;
         }
         .intro__lead {
             font-size: 24px;

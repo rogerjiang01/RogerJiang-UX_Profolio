@@ -93,6 +93,9 @@
     .case-card__dash {
         font-family: var(--s-title);
     }
+    .case-card__part.en + .case-card__dash {
+        margin-left: 0.07em; /* 英文字尾和破折號不要黏在一起 */
+    }
     .case-card__part {
         display: inline-block; /* 換行時只斷在破折號後面 */
     }

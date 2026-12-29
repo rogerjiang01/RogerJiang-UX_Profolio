@@ -1,10 +1,10 @@
 <!-- 新風格樣品專用 layout。所有樣式都掛在 .sample 底下，不影響正式頁面。 -->
 <template>
-    <div class="sample" :class="`sample--${en}`">
+    <div class="sample">
         <header class="sample-header">
             <nav class="sample-column sample-header__nav" aria-label="主選單">
-                <NuxtLink :to="to('/sample/ming')" class="sample-header__logo"><img src="/images/LOGO.svg" alt="Roger Jiang" width="35" height="48" /></NuxtLink>
-                <NuxtLink :to="to('/sample/ming', '#Work')" class="sample-header__link">Work</NuxtLink>
+                <NuxtLink to="/sample/ming" class="sample-header__logo"><img src="/images/LOGO.svg" alt="Roger Jiang" width="35" height="48" /></NuxtLink>
+                <NuxtLink to="/sample/ming#Work" class="sample-header__link">Work</NuxtLink>
                 <NuxtLink to="/about" class="sample-header__link">About</NuxtLink>
             </nav>
         </header>
@@ -17,31 +17,17 @@
             <SampleSocialLinks />
             <p>© 2026. All Rights Reserved to Roger Jiang.</p>
         </footer>
-
-        <!-- 只給樣品比較用，選定後會拿掉 -->
-        <div class="sample-switch">
-            <div v-for="g in groups" :key="g.key" role="group" :aria-label="g.label">
-                <NuxtLink v-for="o in g.options" :key="o.id" :to="{ path: route.path, query: { en, photo, [g.key]: o.id } }" replace :class="{ 'is-on': o.id === g.current }" :aria-current="o.id === g.current ? 'true' : undefined">{{ o.label }}</NuxtLink>
-            </div>
-        </div>
     </div>
 </template>
 
 <script setup>
-    const route = useRoute();
-    const { fonts, photos, en, photo, to } = useSample();
-    const groups = computed(() => [
-        { key: "en", label: "切換英文字體", options: fonts, current: en.value },
-        { key: "photo", label: "切換照片呈現", options: photos, current: photo.value },
-    ]);
-
     useHead({
         bodyAttrs: { class: "sample-body" },
         meta: [{ name: "robots", content: "noindex" }],
         link: [
             {
                 rel: "stylesheet",
-                href: "https://fonts.googleapis.com/css2?family=Besley:wght@500&family=Corben:wght@400;700&family=Kaisei+Opti:wght@700&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap",
+                href: "https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@700&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap",
             },
         ],
     });
@@ -64,41 +50,21 @@
         --s-wide: 1120px;
         --s-ease: cubic-bezier(0.21, 0.47, 0.32, 0.98);
         --s-body: "Noto Sans TC", system-ui, sans-serif;
+        --s-title: "Noto Serif TC", serif; /* 只用在大字 */
+        --s-title-weight: 600;
+        --s-en: "Kaisei Opti", serif; /* 大字裡的英文 */
 
         background: var(--s-bg);
         min-height: 100vh;
         overflow-x: clip;
         font-synthesis: none; /* 不讓瀏覽器硬加粗或硬傾斜 */
     }
-    /* 中文大字一律明體；英文三選一，各自調字重、字距和大小（--en-scale 讓英文和中文看起來一樣高） */
-    .sample--besley {
-        --s-en: "Besley";
-        --en-weight: 500;
-        --en-tracking: -0.03em;
-        --en-scale: 0.95;
-    }
-    .sample--kaisei {
-        --s-en: "Kaisei Opti";
-        --en-weight: 700;
-        --en-tracking: -0.02em;
-        --en-scale: 0.97;
-    }
-    .sample--corben {
-        --s-en: "Corben";
-        --en-weight: 400;
-        --en-tracking: -0.02em;
-        --en-scale: 0.97;
-    }
-    .sample {
-        --s-title: "Noto Serif TC", serif;
-        --s-title-weight: 600;
-    }
     .sample .en {
-        font-family: var(--s-en), serif;
-        font-size: calc(1em * var(--en-scale));
-        font-weight: var(--en-weight);
-        letter-spacing: var(--en-tracking);
-        line-height: 1; /* 放大的英文不撐開中文行高 */
+        font-family: var(--s-en);
+        font-size: 0.97em; /* 和中文看起來一樣高 */
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1; /* 不撐開中文行高 */
     }
     .sample-column {
         width: min(var(--s-column), 100% - var(--s-gutter));
@@ -164,7 +130,7 @@
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 8px 24px;
-        padding: 40px 0 144px;
+        padding: 40px 0 56px;
         border-top: 2px solid var(--s-line);
     }
     .sample-footer p {
@@ -172,38 +138,6 @@
         font-family: var(--s-body);
         font-size: 14px;
         color: var(--s-muted);
-    }
-
-    .sample-switch {
-        position: fixed;
-        left: 50%;
-        bottom: 24px;
-        z-index: 30;
-        display: grid;
-        gap: 2px;
-        padding: 4px;
-        border-radius: 12px;
-        background: var(--s-ink);
-        transform: translateX(-50%);
-    }
-    .sample-switch > div {
-        display: flex;
-    }
-    .sample-switch a {
-        flex: 1;
-        padding: 8px 14px;
-        text-align: center;
-        white-space: nowrap;
-        border-radius: 8px;
-        font-family: var(--s-body);
-        font-size: 13px;
-        line-height: 1.6;
-        color: #fff;
-        text-decoration: none;
-    }
-    .sample-switch a.is-on {
-        background: var(--s-bg);
-        color: var(--s-ink);
     }
 
     @media (max-width: 768px) {
