@@ -34,6 +34,9 @@
         padding: 32px 24px;
         margin: 64px 0;
     }
+    .persona-title {
+        font-size: var(--en-h5-size);
+    }
     .persona-quote {
         font-style: italic;
         color: var(--main-700);
