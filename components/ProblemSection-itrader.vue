@@ -18,7 +18,7 @@
             <SiteReveal class="site-row">
                 <h2 id="problem-title" class="site-title">問題</h2>
                 <div class="site-prose">
-                    <p>這次改版以元件標準化、建立設計系統為主。其中，下單匣需要做完整的使用者體驗重新設計，目標是防止使用者手滑、下錯單。其次是在現有的框架下讓介面變好看。</p>
+                    <p>這次改版以元件標準化、建立設計系統為主。其中，下單匣需要做完整的使用者體驗重新設計，目標是防止使用者手滑、下錯單。其次是在現有的框架下讓介面變得美觀。</p>
                     <p>現行的一般下單匣有兩個問題：</p>
                     <ul>
                         <li><strong>欄位順序與下單邏輯相反。</strong>委託價格放在限價、市價的選擇之前；觸價的輸入也放在委託價格之後。</li>
@@ -29,6 +29,10 @@
 
             <SiteReveal class="site-card order">
                 <SiteZoomImage class="order__img" src="/images/itrader/current_order.png" alt="現行版一般下單匣，標出由上而下的填寫順序：1 商品、2 口數、3 價格、4 限價或市價" />
+            </SiteReveal>
+
+            <SiteReveal class="site-card order">
+                <SiteZoomImage class="order__img" src="/images/itrader/current_trigger.png" alt="現行版一般下單匣的國外期貨分頁，選擇停損限價時，觸發的輸入欄位排在價格之後" />
             </SiteReveal>
 
             <SiteReveal class="site-figures">
@@ -67,7 +71,7 @@
         padding: 56px 40px;
     }
     .order__img {
-        max-width: 701px; /* 截圖的原始寬度，再放大會糊 */
+        max-width: 701px; /* 02 的原始寬度，再放大會糊；觸價委託比照同寬 */
         margin-inline: auto;
     }
     .order__img :deep(img) {
@@ -90,10 +94,13 @@
         border-radius: 8px;
     }
     img.lightbox-image[src*="/itrader/current_"] {
-        width: max(701px, min(95vw, 1052px, calc((100vh - 176px) * 1.517))); /* 1.517 是圖的寬高比 */
+        width: max(701px, min(95vw, 1052px, calc((100vh - 176px) * var(--ratio, 1.517)))); /* --ratio 是圖的寬高比 */
         max-width: none;
         max-height: none;
         transform: none;
         border-radius: 0;
+    }
+    img.lightbox-image[src*="/itrader/current_trigger"] {
+        --ratio: 1.294;
     }
 </style>
