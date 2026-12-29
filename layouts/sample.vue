@@ -1,6 +1,6 @@
 <!-- 新風格樣品專用 layout。所有樣式都掛在 .sample 底下，不影響正式頁面。 -->
 <template>
-    <div class="sample" :class="[`sample--${en}`, `sample--photo-${photo}`]">
+    <div class="sample" :class="`sample--${en}`">
         <header class="sample-header">
             <nav class="sample-column sample-header__nav" aria-label="主選單">
                 <NuxtLink :to="to('/sample/ming')" class="sample-header__logo"><img src="/images/LOGO.svg" alt="Roger Jiang" width="35" height="48" /></NuxtLink>
@@ -41,7 +41,7 @@
         link: [
             {
                 rel: "stylesheet",
-                href: "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Fraunces:opsz,wght,SOFT@9..144,600,100&family=Gloock&family=Instrument+Serif&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap",
+                href: "https://fonts.googleapis.com/css2?family=Besley:wght@500&family=Corben:wght@400;700&family=Kaisei+Opti:wght@700&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap",
             },
         ],
     });
@@ -59,8 +59,8 @@
         --s-accent: #0b7a8c; /* 現有主色加深一階，小字在淺底上才夠清楚 */
         --s-line: rgba(0, 0, 0, 0.06);
         --s-radius: 16px;
-        --s-column: 640px;
-        --s-gutter: 48px;
+        --s-column: var(--s-wide);
+        --s-gutter: 80px;
         --s-wide: 1120px;
         --s-ease: cubic-bezier(0.21, 0.47, 0.32, 0.98);
         --s-body: "Noto Sans TC", system-ui, sans-serif;
@@ -68,39 +68,30 @@
         background: var(--s-bg);
         min-height: 100vh;
         overflow-x: clip;
-        font-synthesis: none; /* Gloock 只有一種粗細，不讓瀏覽器硬加粗 */
+        font-synthesis: none; /* 不讓瀏覽器硬加粗或硬傾斜 */
     }
-    /* 中文大字一律明體；英文四選一，各自調字重、字距和大小（--en-scale 讓英文和中文看起來一樣高） */
-    .sample--instrument {
-        --s-en: "Instrument Serif";
-        --en-weight: 400;
-        --en-tracking: -0.015em;
-        --en-scale: 1.18;
-        --s-title-weight: 500;
-    }
-    .sample--fraunces {
-        --s-en: "Fraunces";
-        --en-weight: 600;
-        --en-tracking: -0.025em;
-        --en-scale: 0.98;
-        --s-title-weight: 600;
-    }
-    .sample--garamond {
-        --s-en: "EB Garamond";
+    /* 中文大字一律明體；英文三選一，各自調字重、字距和大小（--en-scale 讓英文和中文看起來一樣高） */
+    .sample--besley {
+        --s-en: "Besley";
         --en-weight: 500;
-        --en-tracking: -0.02em;
-        --en-scale: 1.13;
-        --s-title-weight: 600;
+        --en-tracking: -0.03em;
+        --en-scale: 0.95;
     }
-    .sample--gloock {
-        --s-en: "Gloock";
+    .sample--kaisei {
+        --s-en: "Kaisei Opti";
+        --en-weight: 700;
+        --en-tracking: -0.02em;
+        --en-scale: 0.97;
+    }
+    .sample--corben {
+        --s-en: "Corben";
         --en-weight: 400;
         --en-tracking: -0.02em;
-        --en-scale: 1;
-        --s-title-weight: 600;
+        --en-scale: 0.97;
     }
     .sample {
         --s-title: "Noto Serif TC", serif;
+        --s-title-weight: 600;
     }
     .sample .en {
         font-family: var(--s-en), serif;
@@ -109,12 +100,6 @@
         letter-spacing: var(--en-tracking);
         line-height: 1; /* 放大的英文不撐開中文行高 */
     }
-    /* 大張並排：文字欄放寬，和卡片同寬 */
-    .sample--photo-large {
-        --s-column: var(--s-wide);
-        --s-gutter: 80px;
-    }
-
     .sample-column {
         width: min(var(--s-column), 100% - var(--s-gutter));
         margin-inline: auto;
@@ -222,7 +207,7 @@
     }
 
     @media (max-width: 768px) {
-        .sample--photo-large {
+        .sample {
             --s-gutter: 48px;
         }
         .sample-header__nav {

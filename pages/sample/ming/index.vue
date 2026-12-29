@@ -1,14 +1,15 @@
 <template>
     <div>
-        <section class="intro sample-column" :class="`intro--${photo}`">
+        <section class="intro sample-column" @mouseover="follow" @focusin="follow" @mouseleave="hovered = null" @focusout="hovered = null">
             <h1 class="intro__name sample-rise"><span class="en">Roger Jiang</span><span class="en intro__role">UX Designer</span></h1>
-            <img v-if="photo === 'cutout'" class="intro__photo sample-rise" style="--i: 1" src="/images/portrait.png" alt="Roger Jiang portrait" />
-            <img v-else class="intro__photo sample-rise" style="--i: 1" src="/images/about_me.jpg" alt="Roger Jiang portrait" />
+            <SamplePortraitPeek v-if="photo === 'peek'" class="intro__photo" />
+            <SamplePortraitWindows v-else-if="photo === 'windows'" class="intro__photo" />
+            <SamplePortraitLens v-else :active="active" @update:active="pinned = $event" class="intro__photo" />
 
             <!-- 每段寫在同一行，避免換行在標點前後產生空格；標題只在詞組之間換行 -->
-            <p class="intro__lead sample-rise" style="--i: 2"><span>近期獨立開發 <NuxtLink class="en" :to="to('/sample/ming/laeta')">Laeta</NuxtLink>，</span><span><span>一款為手沖咖啡愛好者</span><span>設計的紀錄 <span class="en">App</span>。</span></span></p>
+            <p class="intro__lead sample-rise" style="--i: 2"><span>近期獨立開發 <NuxtLink class="en" data-photo="laeta" :to="to('/sample/ming/laeta')">Laeta</NuxtLink>，</span><span><span>一款為手沖咖啡愛好者</span><span>設計的紀錄 <span class="en">App</span>。</span></span></p>
             <div class="intro__body sample-rise" style="--i: 3">
-                <p>過去曾參與 <NuxtLink to="/reframe">Reframe</NuxtLink> 一站式健身飲食平台的設計專案，並完成 <NuxtLink to="/streetsnap">StreetSnap</NuxtLink> 街頭攝影概念 App、<NuxtLink to="/cafe_menu">蒔在</NuxtLink>咖啡廳菜單設計與 <NuxtLink to="/interior">Interior</NuxtLink> 網站切版練習。</p>
+                <p>過去曾參與 <NuxtLink data-photo="reframe" to="/reframe">Reframe</NuxtLink> 一站式健身飲食平台的設計專案，並完成 <NuxtLink data-photo="streetsnap" to="/streetsnap">StreetSnap</NuxtLink> 街頭攝影概念 App、<NuxtLink data-photo="cafe" to="/cafe_menu">蒔在</NuxtLink>咖啡廳菜單設計與 <NuxtLink data-photo="interior" to="/interior">Interior</NuxtLink> 網站切版練習。</p>
                 <p>我喜歡從人與環境的互動中尋找設計的意義，設計出能真實地回應使用者生活的作品。<span class="nowrap">👉 <NuxtLink to="/about">關於我</NuxtLink></span></p>
                 <SampleSocialLinks />
             </div>
@@ -60,6 +61,14 @@
 
     const { photo, to } = useSample();
 
+    // 「跟著文字換」：滑過或用鍵盤移到自介裡的作品名，照片換成那件作品
+    const hovered = ref(null);
+    const pinned = ref("me"); // 點縮圖選的，滑開後會回到這張
+    const active = computed(() => hovered.value ?? pinned.value);
+    const follow = (e) => {
+        hovered.value = e.target.closest("[data-photo]")?.dataset.photo ?? null;
+    };
+
     // 不用 autoplay 屬性：開啟「減少動態效果」時停在封面圖，離開畫面就暫停
     const video = ref(null);
     let observer;
@@ -77,10 +86,11 @@
 <style scoped>
     .intro {
         display: grid;
-        grid-template-columns: 1fr auto;
-        grid-template-areas: "name photo" "lead lead" "body body";
+        grid-template-columns: minmax(0, 1fr) 480px;
+        grid-template-areas: "name photo" "lead photo" "body photo";
+        grid-template-rows: 1fr auto 1fr;
+        column-gap: 64px;
         align-items: end;
-        column-gap: 24px;
         padding: 40px 0 72px;
     }
     .nowrap {
@@ -89,7 +99,7 @@
     .intro__name {
         grid-area: name;
         margin: 0 0 32px;
-        font-size: 64px;
+        font-size: 80px;
         line-height: 1.08;
         color: var(--s-ink);
         white-space: nowrap;
@@ -103,8 +113,7 @@
     }
     .intro__photo {
         grid-area: photo;
-        margin-bottom: 32px;
-        object-fit: cover;
+        align-self: center;
     }
     .intro__lead {
         grid-area: lead;
@@ -120,35 +129,7 @@
     }
     .intro__body {
         grid-area: body;
-    }
-
-    /* 照片 A：圓底去背（沿用現有首頁的圖和左右翻轉） */
-    .intro--cutout .intro__photo {
-        width: 200px;
-        aspect-ratio: 1800 / 1760; /* 裁掉去背圖上下的透明邊 */
-        object-position: 50% 58%;
-        scale: -1 1;
-    }
-    /* 照片 B：和案例卡片同樣圓角的直式小照片 */
-    .intro--card .intro__photo {
-        width: 184px;
-        aspect-ratio: 4 / 5;
-        object-position: 50% 30%;
-        border-radius: var(--s-radius);
-    }
-    /* 照片 C：大張直式，和文字左右並排 */
-    .intro--large {
-        grid-template-columns: minmax(0, 1fr) 440px;
-        grid-template-areas: "name photo" "lead photo" "body photo";
-        grid-template-rows: 1fr auto auto;
-        column-gap: 72px;
-    }
-    .intro--large .intro__photo {
-        width: 100%;
-        height: 600px;
-        margin: 0;
-        object-position: 50% 35%;
-        border-radius: var(--s-radius);
+        align-self: start;
     }
 
     .intro__body p {
@@ -235,11 +216,11 @@
     }
 
     @media (max-width: 1100px) {
-        .intro--large {
-            grid-template-columns: minmax(0, 1fr) 38%;
+        .intro {
+            grid-template-columns: minmax(0, 1fr) 40%;
             column-gap: 32px;
         }
-        .intro--large .intro__name {
+        .intro__name {
             font-size: 52px;
         }
         .phones {
@@ -256,35 +237,21 @@
     }
     @media (max-width: 768px) {
         .intro {
-            padding: 32px 0 64px;
-            column-gap: 8px;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas: "name" "photo" "lead" "body";
+            grid-template-rows: none;
+            padding: 24px 0 64px;
         }
         .intro__name {
-            margin-bottom: 28px;
-            font-size: clamp(30px, 9.7vw, 56px);
+            margin-bottom: 24px;
+            font-size: clamp(36px, 14vw, 64px);
         }
         .intro__photo {
-            margin-bottom: 28px;
+            margin-bottom: 32px;
         }
         .intro__lead {
             font-size: 24px;
             margin-bottom: 20px;
-        }
-        .intro--cutout .intro__photo {
-            width: 116px;
-        }
-        .intro--card .intro__photo {
-            width: 112px;
-        }
-        .intro--large {
-            grid-template-columns: 1fr;
-            grid-template-areas: "name" "photo" "lead" "body";
-            grid-template-rows: none;
-        }
-        .intro--large .intro__photo {
-            height: auto;
-            aspect-ratio: 1;
-            margin-bottom: 28px;
         }
         .intro__body p {
             font-size: 16px;

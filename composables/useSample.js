@@ -1,14 +1,13 @@
 // 樣品專用：英文字體和照片呈現用網址參數切換（?en=…&photo=…），選定後會拿掉
 const fonts = [
-    { id: "instrument", label: "Instrument" },
-    { id: "fraunces", label: "Fraunces" },
-    { id: "garamond", label: "Garamond" },
-    { id: "gloock", label: "Gloock" },
+    { id: "besley", label: "Besley" },
+    { id: "kaisei", label: "Kaisei Opti" },
+    { id: "corben", label: "Corben" },
 ];
 const photos = [
-    { id: "cutout", label: "圓底去背" },
-    { id: "card", label: "圓角小照片" },
-    { id: "large", label: "大張並排" },
+    { id: "peek", label: "探出名字" },
+    { id: "windows", label: "三扇窗" },
+    { id: "lens", label: "跟著文字換" },
 ];
 const pick = (list, value) => (list.some((o) => o.id === value) ? value : list[0].id);
 
