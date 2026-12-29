@@ -278,8 +278,14 @@
         .interior {
             position: static;
             display: block;
-            width: max(440px, 100% - 24px);
-            margin: 0 0 -48px 24px;
+            width: 100%;
+            height: auto;
+            min-height: 425px;
+            margin-bottom: min(-85px, -13.5%); /* 裁掉底部兩成：原圖左下角自帶大圓弧，和卡片圓角不合 */
+            object-fit: cover;
+            object-position: left; /* 保留左側的標題 */
+            border: 0;
+            border-radius: 0;
         }
     }
 </style>
