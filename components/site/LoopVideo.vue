@@ -40,7 +40,7 @@
         display: block;
         width: 100%;
         height: auto;
-        mix-blend-mode: multiply; /* 影片四角是白底，讓它融進卡片 */
+        border-radius: 12% / 5.9%; /* 影片四角是白底，沿著手機外框裁掉 */
     }
     .loop-video__button {
         position: absolute;

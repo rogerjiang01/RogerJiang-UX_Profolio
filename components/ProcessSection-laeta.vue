@@ -18,7 +18,9 @@
 <style scoped>
     .swimlane {
         padding: 40px;
-        background: #fff; /* 泳道圖本身是白底 */
+    }
+    .swimlane :deep(img) {
+        border-radius: 8px;
     }
     @media (max-width: 768px) {
         .swimlane {

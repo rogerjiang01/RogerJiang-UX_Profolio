@@ -7,7 +7,7 @@
             <!-- 每段寫在同一行，避免換行在標點前後產生空格；標題只在詞組之間換行 -->
             <p class="intro__lead site-rise" style="--i: 2"><span>近期獨立開發 <NuxtLink class="en" to="/laeta" @click="track('case_link', 'laeta')">Laeta</NuxtLink>，</span><span><span>一款為手沖咖啡愛好者</span><span>設計的紀錄 <span class="en">App</span>。</span></span></p>
             <div class="intro__body site-rise" style="--i: 3">
-                <p>過去曾參與 <NuxtLink to="/reframe" @click="track('case_link', 'reframe')">Reframe</NuxtLink> 一站式健身飲食平台的設計專案，並完成 <NuxtLink to="/streetsnap" @click="track('case_link', 'streetsnap')">StreetSnap</NuxtLink> 街頭攝影概念 App、<NuxtLink to="/cafe_menu" @click="track('case_link', 'cafe_menu')">蒔在</NuxtLink>咖啡廳菜單設計與 <NuxtLink to="/interior" @click="track('case_link', 'interior')">Interior</NuxtLink> 網站切版練習。</p>
+                <p>過去曾參與 <NuxtLink to="/reframe" @click="track('case_link', 'reframe')">Reframe</NuxtLink> 一站式健身飲食平台的設計專案，並完成 <NuxtLink to="/streetsnap" @click="track('case_link', 'streetsnap')">StreetSnap</NuxtLink> 街頭攝影概念 App、<NuxtLink to="/cafe_menu" @click="track('case_link', 'cafe_menu')">蒔在</NuxtLink>咖啡廳菜單設計與 <NuxtLink to="https://rogerjiang01.github.io/interior/index-all.html" target="_blank" @click="track('case_link', 'interior')">Interior</NuxtLink> 網站切版練習。</p>
                 <p>我喜歡從人與環境的互動中尋找設計的意義，設計出能真實地回應使用者生活的作品。<span class="nowrap">👉 <NuxtLink to="/about" @click="track('about_link', 'about_page')">關於我</NuxtLink></span></p>
                 <SiteSocialLinks />
             </div>
@@ -17,7 +17,7 @@
             <h2 class="work__title site-column"><span class="en">Work</span></h2>
 
             <SiteReveal>
-                <SiteCaseCard title="Laeta" description="為手沖咖啡愛好者設計一款紀錄 App，在沖煮當下，用最小的摩擦力做到最精準的紀錄。" link="/laeta" layout="top">
+                <SiteCaseCard title="Laeta" description="為手沖咖啡愛好者設計一款紀錄 App，在沖煮當下，用最小的摩擦力做到最精準的紀錄。" link="/laeta" tint="#eff3ec" layout="top">
                     <div class="phones is-object">
                         <img src="/images/laeta/final_overview.png" alt="" width="600" height="1212" />
                         <SiteLoopVideo src="/_videos/laeta/stopwatch.mp4" poster="/images/laeta/stopwatch_pouring.png" label="Laeta 碼錶" decorative />
@@ -27,26 +27,26 @@
             </SiteReveal>
 
             <SiteReveal>
-                <SiteCaseCard title="Reframe" description="為重視健康與體態者設計一款一站式整合App，讓健身與飲食控制更直覺、更能持續下去。" link="/reframe" layout="right">
+                <SiteCaseCard title="Reframe" description="為重視健康與體態者設計一款一站式整合App，讓健身與飲食控制更直覺、更能持續下去。" link="/reframe" tint="#ecf1f3" layout="right">
                     <img class="reframe is-object" src="/images/reframe/Reframe_mockup2_mobile.png" alt="" loading="lazy" />
                 </SiteCaseCard>
             </SiteReveal>
 
             <SiteReveal>
-                <SiteCaseCard title="StreetSnap" description="為街頭攝影設計一款概念App，讓街拍擁有前所未有的新體驗。" link="/streetsnap" layout="left">
+                <SiteCaseCard title="StreetSnap" description="為街頭攝影設計一款概念App，讓街拍擁有前所未有的新體驗。" link="/streetsnap" tint="#f6eeec" layout="left">
                     <img class="photo is-photo" style="object-position: 15% 50%" src="/images/streetsnap/streetsnap_hero.png" alt="" loading="lazy" />
                     <img class="streetsnap-phone is-object" src="/images/streetsnap/streetsnap_mockup.png" alt="" loading="lazy" />
                 </SiteCaseCard>
             </SiteReveal>
 
             <SiteReveal>
-                <SiteCaseCard title="蒔在—咖啡廳菜單" description="為一間台南的新開幕咖啡廳設計一份屬於他們的菜單。" link="/cafe_menu" layout="right">
+                <SiteCaseCard title="蒔在—咖啡廳菜單" description="為一間台南的新開幕咖啡廳設計一份屬於他們的菜單。" link="/cafe_menu" tint="#f6f0e6" layout="right">
                     <img class="photo is-photo" style="object-position: 70% 50%" src="/images/cafe-menu.jpg" alt="" loading="lazy" />
                 </SiteCaseCard>
             </SiteReveal>
 
             <SiteReveal>
-                <SiteCaseCard title="Interior—切版練習" description="使用HTML, CSS3進行網站切版練習。" link="/interior" layout="left">
+                <SiteCaseCard title="Interior—切版練習" description="使用HTML, CSS3進行網站切版練習。" link="https://rogerjiang01.github.io/interior/index-all.html" tint="#f2f0ec" layout="left">
                     <img class="interior is-object" src="/images/interior.png" alt="" loading="lazy" />
                 </SiteCaseCard>
             </SiteReveal>

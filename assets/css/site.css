@@ -10,8 +10,8 @@
     --s-bg: #f9f9f9;
     --s-ink: #3a3a3c;
     --s-muted: #6b6b70;
-    --s-accent: #0b7a8c; /* 現有主色加深一階，小字在淺底上才夠清楚 */
-    --s-tint: #edf5f6; /* 重點句和圖片展示區的底色 */
+    --s-accent: #0a7284; /* 現有主色加深，小字放在淺底色上也夠清楚 */
+    --s-tint: #f2f2f3; /* 內頁卡片的底色 */
     --s-line: rgba(0, 0, 0, 0.06);
     --s-radius: 16px;
     --s-gutter: 80px;
@@ -103,6 +103,24 @@
     padding: 40px 0 56px;
     border-top: 2px solid var(--s-line);
 }
+.site-footer__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 28px;
+}
+.site-footer__contact a:not([aria-label]) {
+    padding: 10px 0;
+    font-family: var(--s-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--s-ink);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.site-footer__contact a:not([aria-label]):hover {
+    color: var(--s-accent);
+}
 .site-footer p {
     margin: 0;
     font-family: var(--s-body);
@@ -182,7 +200,7 @@
     text-decoration-thickness: 1px;
 }
 
-/* 重點句：大字明體，放在淺色圓角卡片裡 */
+/* 重點句：大字明體，放在圓角卡片裡 */
 .site-statement {
     display: grid;
     gap: 24px;
@@ -209,12 +227,12 @@
     color: var(--s-accent);
 }
 
-/* 卡片：底色和頁面相同、細框、圓角 */
+/* 卡片：極淺灰底、細框、圓角 */
 .site-card {
     overflow: hidden;
     border: 1px solid var(--s-line);
     border-radius: var(--s-radius);
-    background: var(--s-bg);
+    background: var(--s-tint);
 }
 .site-stack {
     display: grid;

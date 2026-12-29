@@ -5,7 +5,7 @@
             <nav class="site-column site-header__nav" aria-label="主選單">
                 <NuxtLink to="/" class="site-header__logo"><img src="/images/LOGO.svg" alt="Roger Jiang" width="35" height="48" /></NuxtLink>
                 <NuxtLink to="/#Work" class="site-header__link">Work</NuxtLink>
-                <NuxtLink to="/about" class="site-header__link" @click="trackAboutClick">About</NuxtLink>
+                <NuxtLink to="/about" class="site-header__link" @click="track('about_link', 'about_page')">About</NuxtLink>
             </nav>
         </header>
 
@@ -14,7 +14,11 @@
         </main>
 
         <footer class="site-column site-footer">
-            <SiteSocialLinks />
+            <div class="site-footer__contact">
+                <SiteSocialLinks />
+                <a href="mailto:rogerjiang01@gmail.com" @click="track('contact_link', 'email')">rogerjiang01@gmail.com</a>
+                <a href="https://drive.google.com/file/d/1E1TdoBPHa3c8a9A6oO0zhOApk65tictK/view?usp=sharing" target="_blank" rel="noopener noreferrer" @click="track('resume_link', 'roger_resume')">Roger's resume</a>
+            </div>
             <p>© 2026. All Rights Reserved to Roger Jiang.</p>
         </footer>
     </div>
@@ -23,7 +27,7 @@
 <script setup>
     import "~/assets/css/site.css";
 
-    const trackAboutClick = () => useTrackEvent("select_content", { content_type: "about_link", item_id: "about_page" });
+    const track = (type, id) => useTrackEvent("select_content", { content_type: type, item_id: id });
 
     useHead({
         bodyAttrs: { class: "site-body" },

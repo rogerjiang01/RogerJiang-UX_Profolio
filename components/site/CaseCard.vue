@@ -1,9 +1,9 @@
-<!-- 首頁案例大卡片：底色與頁面相同、細框、圖片放大後被卡片邊緣裁切。整張可點。 -->
+<!-- 首頁案例大卡片：各案例一種淺底色、細框、圖片放大後被卡片邊緣裁切。整張可點。 -->
 <template>
-    <article class="case-card" :class="`case-card--${layout}`">
+    <article class="case-card" :class="`case-card--${layout}`" :style="{ background: tint }">
         <div class="case-card__text">
             <h3 class="case-card__title">
-                <NuxtLink :to="link" class="case-card__link" @click="trackCard"><template v-for="(part, i) in title.split('—')" :key="i"><span v-if="i" class="case-card__dash">—</span><span class="case-card__part" :class="{ en: isLatin(part) }">{{ part }}</span></template></NuxtLink>
+                <NuxtLink :to="link" :target="external ? '_blank' : undefined" class="case-card__link" @click="trackCard"><template v-for="(part, i) in title.split('—')" :key="i"><span v-if="i" class="case-card__dash">—</span><span class="case-card__part" :class="{ en: isLatin(part) }">{{ part }}</span></template></NuxtLink>
             </h3>
             <p class="case-card__desc">{{ description }}</p>
             <span class="case-card__more" aria-hidden="true">Learn More</span>
@@ -23,8 +23,10 @@
         link: { type: String, required: true },
         // top：文字在上、圖在下；left / right：文字在左或右
         layout: { type: String, default: "left" },
+        tint: { type: String, default: "" }, // 卡片底色
     });
 
+    const external = props.link.startsWith("http");
     const trackCard = () => useTrackEvent("select_content", { content_type: "project_card", item_id: props.title });
 </script>
 
