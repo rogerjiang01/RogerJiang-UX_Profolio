@@ -56,7 +56,7 @@
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
-        padding: 48px;
+        padding: 48px 28px 48px 48px;
     }
     .case-card--top .case-card__text {
         display: grid;
