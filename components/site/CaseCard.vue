@@ -6,10 +6,12 @@
                 <NuxtLink :to="link" :target="external ? '_blank' : undefined" class="case-card__link" @click="trackCard"><template v-for="(part, i) in title.split('—')" :key="i"><span v-if="i" class="case-card__dash">—</span><span class="case-card__part" :class="{ en: isLatin(part) }">{{ part }}</span></template></NuxtLink>
             </h3>
             <p class="case-card__desc">{{ description }}</p>
-            <div class="case-card__foot">
-                <p class="case-card__facts">{{ facts }}</p>
-                <svg class="case-card__arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 20h14m-6-6 6 6-6 6" /></svg>
-            </div>
+            <!-- 整張卡片都是連結，按鈕只負責讓人看出可以點 -->
+            <span class="case-card__cta" aria-hidden="true">
+                {{ external ? "看成品網站" : "看案例" }}
+                <svg viewBox="0 0 20 20"><path :d="external ? 'M6 14 14 6m-6.5 0H14v6.5' : 'M4 10h12m-5-5 5 5-5 5'" /></svg>
+            </span>
+            <p v-if="facts" class="case-card__facts">{{ facts }}</p>
         </div>
         <div class="case-card__visual">
             <slot />
@@ -65,13 +67,24 @@
         padding: 48px 40px 40px;
     }
     .case-card--top .case-card__text {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
         padding: 56px 56px 40px;
+    }
+    .case-card--top .case-card__title,
+    .case-card--top .case-card__facts {
+        grid-column: 1 / -1;
+    }
+    .case-card--top .case-card__cta {
+        align-self: end;
+        margin: 0;
     }
     .case-card--top .case-card__desc {
         max-width: 27em;
     }
-    .case-card--top .case-card__foot {
-        margin-top: 40px;
+    .case-card--top .case-card__facts {
+        margin-top: 36px;
     }
 
     /* 三個層次：大標題、一句說明、線下方的小字角色與成果 */
@@ -124,40 +137,51 @@
         color: var(--s-ink);
         text-wrap: pretty;
     }
-    .case-card__foot {
-        display: flex;
+    .case-card__cta {
+        display: inline-flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        margin-top: auto;
-        padding-top: 20px;
-        border-top: 1px solid rgba(0, 0, 0, 0.12);
+        align-self: flex-start;
+        gap: 8px;
+        margin: 28px 0;
+        padding: 10px 18px 10px 20px;
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+        font-family: var(--s-body);
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.6;
+        white-space: nowrap;
+        color: var(--s-accent);
+        transition: background 0.2s, color 0.2s;
+    }
+    .case-card__cta svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.2s var(--s-ease);
+    }
+    .case-card:hover .case-card__cta,
+    .case-card:focus-within .case-card__cta {
+        background: var(--s-accent);
+        color: #fff;
+    }
+    .case-card:hover .case-card__cta svg {
+        transform: translateX(4px);
     }
     .case-card__facts {
-        margin: 0;
+        margin: auto 0 0;
+        padding-top: 20px;
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
         font-family: var(--s-body);
         font-size: 14px;
         line-height: 1.7;
         color: var(--s-muted);
         text-wrap: pretty;
-    }
-    .case-card__arrow {
-        flex: none;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background: var(--s-accent);
-        fill: none;
-        stroke: #fff;
-        stroke-width: 1.75;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
-    .case-card__arrow path {
-        transition: transform 0.15s;
-    }
-    .case-card:hover .case-card__arrow path {
-        transform: translateX(3px);
     }
 
     .case-card__visual {
@@ -200,14 +224,20 @@
             height: auto;
         }
         .case-card .case-card__text {
+            display: flex;
+            align-items: stretch;
             padding: 32px 24px 24px;
         }
         .case-card__title {
             font-size: 34px;
             margin-bottom: 12px;
         }
-        .case-card .case-card__foot {
-            margin-top: 28px;
+        .case-card .case-card__cta {
+            align-self: flex-start;
+            margin: 20px 0 24px;
+        }
+        .case-card .case-card__facts {
+            margin-top: 0;
             padding-top: 16px;
         }
     }
