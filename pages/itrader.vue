@@ -6,11 +6,13 @@
         </SiteCaseHero>
 
         <ProblemSection />
+        <SolutionSection />
     </div>
 </template>
 
 <script setup>
     import ProblemSection from "~/components/ProblemSection-itrader.vue";
+    import SolutionSection from "~/components/SolutionSection-itrader.vue";
 
     // 分享圖還沒做，先用首頁的
     usePageMeta({ title: "iTrader", description: "這份案例記錄我如何找出下單動線的問題，並在無法更動元件與交易邏輯的限制下重新設計。", image: "/og/home.jpg", path: "/itrader" });
