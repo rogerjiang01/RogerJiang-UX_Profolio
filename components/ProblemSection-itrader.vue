@@ -39,7 +39,7 @@
 
             <SiteReveal class="site-statement">
                 <p>使用者下單時，<span class="site-accent"><span>應該先決定用什麼方式下單，</span><span>再填寫價格。</span></span></p>
-                <p><span>現行的順序與這個思考順序相反，</span><span>因此這不只是視覺不一致的問題，</span><span>也是下單動線的問題。</span></p>
+                <p><span><span>現行的順序</span><span>與這個思考順序相反，</span></span><span><span>因此這不只是</span><span>視覺不一致的問題，</span></span><span>也是下單動線的問題。</span></p>
             </SiteReveal>
         </section>
     </div>
