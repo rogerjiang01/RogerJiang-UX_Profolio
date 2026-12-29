@@ -9,6 +9,13 @@
 
                 <div class="intro-description">
                     <p class="project-text">
+                        <span>近期獨立開發</span>
+                        <span class="project-bold">
+                            <NuxtLink @click="trackProjectClick('laeta')" class="case-link" to="/laeta">Laeta</NuxtLink>
+                        </span>
+                        <span>手沖咖啡紀錄 App。</span>
+                    </p>
+                    <p class="project-text">
                         <span>近期參與</span>
                         <span class="project-bold">
                             <NuxtLink @click="trackProjectClick('reframe')" class="case-link" to="/reframe">Reframe</NuxtLink>
