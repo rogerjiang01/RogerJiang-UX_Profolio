@@ -8,7 +8,7 @@
             <p class="case-card__desc">{{ description }}</p>
             <!-- 整張卡片都是連結，按鈕只負責讓人看出可以點 -->
             <span class="case-card__cta" aria-hidden="true">
-                {{ external ? "看成品網站" : "看案例" }}
+                {{ external ? "View live site" : "View case study" }}
                 <svg viewBox="0 0 20 20"><path :d="external ? 'M6 14 14 6m-6.5 0H14v6.5' : 'M4 10h12m-5-5 5 5-5 5'" /></svg>
             </span>
             <p v-if="facts" class="case-card__facts">{{ facts }}</p>
