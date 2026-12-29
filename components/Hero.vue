@@ -8,33 +8,14 @@
                 </div>
 
                 <div class="intro-description">
-                    <p class="project-text">
-                        <span>近期參與</span>
-                        <span class="project-bold">
-                            <NuxtLink @click="trackProjectClick('reframe')" class="case-link" to="/reframe">Reframe</NuxtLink>
-                        </span>
-                        <span>一站式健身飲食平台設計專案。</span>
-                    </p>
-                    <p class="project-text">
-                        <span>過去有</span>
-                        <span class="project-bold">
-                            <NuxtLink @click="trackProjectClick('streetsnap')" class="case-link" to="/streetsnap">StreetSnap</NuxtLink>
-                        </span>
-                        、
-                        <span class="project-bold">
-                            <NuxtLink @click="trackProjectClick('interior')" class="case-link" to="/interior">Interior切版練習</NuxtLink>
-                        </span>
-                        與
-                        <span class="project-bold">
-                            <NuxtLink @click="trackProjectClick('cafe_menu')" class="case-link" to="/cafe_menu">蒔在菜單設計</NuxtLink>
-                        </span>
-                        。
-                    </p>
+                    <!-- 每段寫在同一行，避免換行在標點前後產生空格 -->
+                    <p class="project-text">近期獨立開發 <span class="project-bold"><NuxtLink @click="trackProjectClick('laeta')" class="case-link" to="/laeta">Laeta</NuxtLink></span>，一款為手沖咖啡愛好者設計的紀錄 App。</p>
+                    <p class="project-text">過去曾參與 <span class="project-bold"><NuxtLink @click="trackProjectClick('reframe')" class="case-link" to="/reframe">Reframe</NuxtLink></span> 一站式健身飲食平台的設計專案，並完成 <span class="project-bold"><NuxtLink @click="trackProjectClick('streetsnap')" class="case-link" to="/streetsnap">StreetSnap</NuxtLink></span> 街頭攝影概念 App、<span class="project-bold"><NuxtLink @click="trackProjectClick('cafe_menu')" class="case-link" to="/cafe_menu">蒔在</NuxtLink></span>咖啡廳菜單設計與 <span class="project-bold"><NuxtLink @click="trackProjectClick('interior')" class="case-link" to="/interior">Interior</NuxtLink></span> 網站切版練習。</p>
                 </div>
 
                 <div class="about-section">
                     <p class="about-text">
-                        我喜歡從人與環境的互動中尋找設計的意義，設計出能真實地回應使用者生活的作品。 👉
+                        我喜歡從人與環境的互動中尋找設計的意義，設計出能真實地回應使用者生活的作品。👉
                         <NuxtLink @click="trackAboutClick" class="about-link" to="/about">關於我</NuxtLink>
                     </p>
                 </div>
@@ -140,7 +121,7 @@
         color: var(--main-700);
         text-decoration: none;
         font-weight: 600;
-        padding: 2px 4px;
+        padding: 2px 0;
     }
 
     .portrait-container {
