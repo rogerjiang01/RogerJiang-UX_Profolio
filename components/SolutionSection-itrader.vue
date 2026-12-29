@@ -26,7 +26,10 @@
                     <p>我把設計整理成三個版本向主管報告。之後在其他下單匣遇到有取捨的版面時，我也把每個方案的缺點明寫在簡報中，讓決策者在知道取捨的前提下選擇。</p>
                 </div>
             </SiteReveal>
-            <!-- 04（新版一般下單匣的線框圖）收到後放在這裡 -->
+
+            <SiteReveal class="site-card shot">
+                <SiteZoomImage class="shot__img shot__img--order" src="/images/itrader/wireframe_order.png" alt="新版一般下單匣的線框圖，標出由上而下的填寫順序：1 商品、2 口數、3 委託方式、4 價格；委買價與委賣價旁有「點擊可帶入價格」的提示" />
+            </SiteReveal>
         </section>
 
         <section id="Equity-section" class="site-section site-column" aria-labelledby="equity-title">
@@ -38,8 +41,8 @@
                 </div>
             </SiteReveal>
 
-            <SiteReveal class="site-card equity">
-                <SiteZoomImage class="equity__img" src="/images/itrader/equity_current.png" alt="現行版權益數查詢：所有欄位排在同一張表格裡" />
+            <SiteReveal class="site-card shot">
+                <SiteZoomImage class="shot__img" src="/images/itrader/equity_current.png" alt="現行版權益數查詢：所有欄位排在同一張表格裡" />
             </SiteReveal>
         </section>
 
@@ -67,18 +70,24 @@
 </template>
 
 <style scoped>
-    .equity {
+    .shot {
         padding: 56px 40px;
     }
-    .equity__img {
+    .shot__img {
         max-width: 800px;
         margin-inline: auto;
     }
-    .equity__img :deep(img) {
+    .shot__img--order {
+        max-width: 701px; /* 和「問題」的現行版截圖同寬，方便對照 */
+    }
+    .shot__img :deep(img) {
         border-radius: 8px;
     }
+    .shot__img--order :deep(img) {
+        border-radius: 0; /* 線框圖自己有外框線，圓角會把四個角切斷 */
+    }
     @media (max-width: 768px) {
-        .equity {
+        .shot {
             margin-inline: -8px;
             padding: 20px;
         }
@@ -86,15 +95,15 @@
 </style>
 
 <style>
-    /* 權益數查詢放大：電腦版看得到整張；手機版維持可讀的寬度，在框內捲動（只影響這張圖） */
-    .lightbox-container:has(img[src*="/itrader/equity_"]) {
+    /* 線框圖和權益數查詢放大：電腦版看得到整張；手機版維持可讀的寬度，在框內捲動（只影響這兩張圖） */
+    .lightbox-container:has(img:is([src*="/itrader/equity_"], [src*="/itrader/wireframe_"])) {
         display: block;
         max-height: calc(100vh - 176px);
         overflow: auto;
         border-radius: 8px;
     }
-    img.lightbox-image[src*="/itrader/equity_"] {
-        width: max(760px, min(95vw, 1136px, calc((100vh - 176px) * 1.303))); /* 1.303 是圖的寬高比 */
+    img.lightbox-image:is([src*="/itrader/equity_"], [src*="/itrader/wireframe_"]) {
+        width: max(760px, min(95vw, 1136px, calc((100vh - 176px) * 1.303))); /* 1.303 是較高那張圖的寬高比 */
         max-width: none;
         max-height: none;
         transform: none;
