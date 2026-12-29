@@ -141,7 +141,7 @@
         scroll-margin-top: 80px;
     }
     .work__title {
-        width: min(var(--s-column), 100%);
+        width: 100%;
         margin-block: 0 8px;
         padding-top: 56px;
         border-top: 2px solid var(--s-line);
