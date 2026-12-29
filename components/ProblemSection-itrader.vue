@@ -4,7 +4,7 @@
             <SiteReveal class="site-row">
                 <div class="site-prose site-row__end">
                     <p class="site-lead"><span><span class="en">iTrader</span> 是元大期貨的</span><span>電腦版交易軟體，</span><span>一般下單匣則是其中</span><span>最核心的下單視窗。</span></p>
-                    <p>這份案例記錄我如何找出下單動線的問題，並在無法更動元件與交易邏輯的限制下重新設計。</p>
+                    <p>這份案例記錄我如何找出下單動線的問題，並在無法更動交易邏輯的限制下重新設計，再把同樣的想法延伸到智能單。</p>
                     <div class="facts">
                         <p>角色｜UX/UI 設計師，負責下單匣的問題定義、設計提案與規格交付</p>
                         <p>期間｜2026 年 7 月至 11 月</p>
@@ -18,7 +18,7 @@
             <SiteReveal class="site-row">
                 <h2 id="problem-title" class="site-title">問題</h2>
                 <div class="site-prose">
-                    <p>這次改版以元件標準化、建立設計系統為主。其中，下單匣需要做完整的使用者體驗重新設計，目標是防止使用者手滑、下錯單。</p>
+                    <p>這次改版以元件標準化、建立設計系統為主。其中，下單匣需要做完整的使用者體驗重新設計，目標是防止使用者手滑、下錯單。其次是在現有的框架下讓介面變好看。</p>
                     <p>現行的一般下單匣有兩個問題：</p>
                     <ul>
                         <li><strong>欄位順序與下單邏輯相反。</strong>委託價格放在限價、市價的選擇之前；觸價的輸入也放在委託價格之後。</li>
