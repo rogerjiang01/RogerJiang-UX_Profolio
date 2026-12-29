@@ -1,0 +1,31 @@
+<template>
+    <div>
+        <SiteCaseHero photo="/images/itrader/itrader_hero.jpg" focus-mobile="36% 50%">
+            <template #title><span class="name en">iTrader</span></template>
+            <template #subtitle><span>從下單動線</span><span>重新設計一般下單匣</span></template>
+        </SiteCaseHero>
+
+        <ProblemSection />
+    </div>
+</template>
+
+<script setup>
+    import ProblemSection from "~/components/ProblemSection-itrader.vue";
+
+    // 分享圖還沒做，先用首頁的
+    usePageMeta({ title: "iTrader", description: "這份案例記錄我如何找出下單動線的問題，並在無法更動元件與交易邏輯的限制下重新設計。", image: "/og/home.jpg", path: "/itrader" });
+</script>
+
+<style scoped>
+    /* 和 Reframe 的標題字級一致 */
+    .site .name {
+        display: inline-block;
+        font-size: 44px;
+        color: var(--s-ink);
+    }
+    @media (max-width: 768px) {
+        .site .name {
+            font-size: 34px;
+        }
+    }
+</style>
