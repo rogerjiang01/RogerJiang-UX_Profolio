@@ -31,6 +31,8 @@
 </template>
 
 <script setup>
+    usePageMeta({ title: "關於我", description: "Hi，我是 Roger。我由工程背景轉向使用者體驗設計，熱衷以觀察與實驗，找出人與科技互動更自然的方式。", image: "/og/about.jpg", path: "/about" });
+
     const trackResumeClick = () => {
         useTrackEvent("select_content", {
             content_type: "resume_link",
