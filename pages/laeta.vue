@@ -1,6 +1,6 @@
 <template>
     <div>
-        <SiteCaseHero subtitle="讓手沖紀錄跟上沖煮當下的節奏" photo="/images/laeta/laeta_hero_desktop.jpg" photo-mobile="/images/laeta/laeta_hero_mobile.jpg" phone="/images/laeta/laeta_frame.png" phone-video="/_videos/laeta/opening.mp4" phone-poster="/images/laeta/laeta_opening.jpg" phone-alt="Laeta 的開場與登入畫面">
+        <SiteCaseHero subtitle="讓手沖紀錄跟上沖煮當下的節奏" photo="/images/laeta/laeta_hero_desktop.jpg" photo-mobile="/images/laeta/laeta_hero_mobile.jpg" phone="/images/laeta/laeta_frame.png" phone-video="/_videos/laeta/opening.mp4" phone-poster="/images/laeta/laeta_opening.jpg" phone-alt="Laeta 的開場畫面與沖煮碼錶">
             <!-- Logo 本身就是「Laeta」字樣；原檔是米白色，這裡用同一個檔案當遮罩換成深色 -->
             <template #title><span class="logo" role="img" aria-label="Laeta"></span></template>
         </SiteCaseHero>

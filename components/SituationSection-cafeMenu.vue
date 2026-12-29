@@ -18,8 +18,47 @@
             </div>
         </SiteReveal>
 
+        <SiteReveal class="shop">
+            <img src="/images/cafe-menu/situation-gallery-1.jpg" alt="蒔在咖啡店內的窗邊座位，桌上放著菜單" loading="lazy" width="1400" height="2100" />
+            <img src="/images/cafe-menu/situation-gallery-2.jpg" alt="玻璃壺裝的花茶" loading="lazy" width="1400" height="2100" />
+            <img src="/images/cafe-menu/situation-gallery-3.jpg" alt="提拉米蘇" loading="lazy" width="1267" height="1900" />
+        </SiteReveal>
+
         <SiteReveal class="site-statement">
             <p><span><span>這裡不是一間</span><span>只追求風格的咖啡館，</span></span><span>而是希望讓人帶著好奇來、</span><span>帶著溫度走的空間。</span><span class="site-accent"><span>每一次停留、每一次啜飲，</span><span>都能成為生活裡一段微小而扎實的美好。</span></span></p>
         </SiteReveal>
     </section>
 </template>
+
+<style scoped>
+    /* 店內照片：電腦版三張並排，手機版第一張整排、後兩張並排 */
+    .shop {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+    .shop img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: var(--s-radius);
+    }
+    @media (max-width: 768px) {
+        .shop {
+            gap: 16px;
+            margin-inline: -8px;
+        }
+    }
+    @media (max-width: 576px) {
+        .shop {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .shop img:first-child {
+            grid-column: 1 / -1;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: 50% 60%;
+        }
+    }
+</style>
