@@ -1,31 +1,12 @@
 <template>
-    <section id="About_me">
-        <div class="about-container container">
-            <div class="about-img">
-                <img src="/images/about_me.jpg" alt="Portrait" />
-            </div>
-            <div class="about-text">
-                <h3 class="about-title">Hi，我是Roger 👋</h3>
-                <p class="about-description">我由工程背景轉向使用者體驗設計，熱衷以觀察與實驗找出人與科技互動的更自然方式。對我來說，設計不是只讓介面好看，而是讓人與系統的對話更順暢、有意義。</p>
-
-                <p class="about-description">
-                    這份作品集涵蓋團隊專案與個人練習：與團隊完成的
-                    <strong>Reframe</strong>
-                    展現完整 UX 流程；個人 side project
-                    <strong>Streetsnap</strong>
-                    探索互動式街拍；
-                    <strong>Interior</strong>
-                    強化前端切版能力；為新開咖啡廳設計的
-                    <strong>蒔在菜單</strong>
-                    則落實於實體情境。
-                </p>
-
-                <p class="about-description">我持續在設計與技術之間求平衡，期望以人為本的思維，創造直覺、愉悅且有共鳴的使用體驗。</p>
-
-                <div class="resume">
-                    <a href="https://drive.google.com/file/d/1E1TdoBPHa3c8a9A6oO0zhOApk65tictK/view?usp=sharing" class="resume-btn" target="_blank" rel="noopener noreferrer" @click="trackResumeClick">Roger's resume</a>
-                </div>
-            </div>
+    <section class="site-column about">
+        <img class="about__photo site-rise" src="/images/about_me.jpg" alt="Portrait" width="1267" height="1900" />
+        <div class="site-prose">
+            <h1 class="about__title site-rise" style="--i: 1">Hi，我是<span class="en">Roger</span> 👋</h1>
+            <p class="site-rise" style="--i: 2">我由工程背景轉向使用者體驗設計，熱衷以觀察與實驗找出人與科技互動的更自然方式。對我來說，設計不是只讓介面好看，而是讓人與系統的對話更順暢、有意義。</p>
+            <p class="site-rise" style="--i: 3">這份作品集涵蓋團隊專案與個人練習：與團隊完成的 <span class="site-accent">Reframe</span> 展現完整 UX 流程；個人 side project <span class="site-accent">Streetsnap</span> 探索互動式街拍；<span class="site-accent">Interior</span> 強化前端切版能力；為新開咖啡廳設計的<span class="site-accent">蒔在菜單</span>則落實於實體情境。</p>
+            <p class="site-rise" style="--i: 4">我持續在設計與技術之間求平衡，期望以人為本的思維，創造直覺、愉悅且有共鳴的使用體驗。</p>
+            <p class="site-rise" style="--i: 5"><a class="about__resume" href="https://drive.google.com/file/d/1E1TdoBPHa3c8a9A6oO0zhOApk65tictK/view?usp=sharing" target="_blank" rel="noopener noreferrer" @click="trackResumeClick">Roger's resume</a></p>
         </div>
     </section>
 </template>
@@ -42,72 +23,65 @@
 </script>
 
 <style scoped>
-    .about-container {
-        display: flex;
-        flex-direction: row;
+    .about {
+        display: grid;
+        grid-template-columns: 440px minmax(0, 1fr);
         align-items: center;
-        gap: 64px;
-        margin: 100px auto;
+        gap: 80px;
+        padding-block: 48px 120px;
     }
-
-    .about-img img {
-        width: 360px;
-        border-radius: 8px;
+    .about__photo {
+        width: 100%;
+        height: auto;
+        border-radius: var(--s-radius);
     }
-
-    .about-text {
-        display: flex;
-        flex-direction: column;
-        /* gap: 12px; */
+    .about__title {
+        margin: 0 0 8px;
+        font-family: var(--s-title);
+        font-size: 44px;
+        font-weight: var(--s-title-weight);
+        line-height: 1.35;
+        color: var(--s-ink);
     }
-    .about-description strong {
-        color: var(--main-700);
+    .about .about__resume {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 10px 24px;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        font-size: 16px;
+        line-height: 1.6;
+        transition:
+            background-color 0.15s,
+            color 0.15s;
     }
-
-    .resume {
-        align-self: center;
-    }
-    .resume-btn {
-        background-color: var(--white);
-        display: flex;
-        padding: 12px 28px;
-        justify-content: center;
-        align-items: center;
-        border-radius: 8px;
-        border: 1px solid var(--main-500);
+    .about .about__resume:hover {
+        background: var(--s-accent);
+        color: #fff;
         text-decoration: none;
-        color: var(--main-500);
-        font-family: var(--ff-sans);
-        font-size: 14px;
-        transition: all 0.2s ease;
-        margin-top: 12px;
-        text-transform: uppercase;
     }
-
-    .resume-btn:hover {
-        background-color: var(--main-500);
-        color: var(--white);
-    }
-
-    @media (max-width: 1200px) {
-        .about-img img {
-            width: 300px;
+    @media (max-width: 1100px) {
+        .about {
+            grid-template-columns: 2fr 3fr;
+            gap: 40px;
         }
     }
-
     @media (max-width: 768px) {
-        .about-container {
-            display: flex;
-            flex-direction: column;
-            margin: 64px 0;
+        .about {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 32px;
+            padding-block: 24px 72px;
         }
-        .about-img img {
-            width: 100%;
-            max-width: 360px;
+        .about__photo {
+            width: calc(100% + 16px);
+            max-width: none;
+            margin-inline: -8px;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: 50% 20%;
         }
-        .about-text {
-            gap: 16px;
-            align-items: center;
+        .about__title {
+            font-size: 32px;
         }
     }
 </style>

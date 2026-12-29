@@ -3,24 +3,30 @@
     <section class="hero">
         <div class="site-column">
             <h1 class="hero__title site-rise"><slot name="title" /></h1>
-            <p class="hero__subtitle site-rise" style="--i: 1">{{ subtitle }}</p>
+            <p class="hero__subtitle site-rise" style="--i: 1"><slot name="subtitle">{{ subtitle }}</slot></p>
         </div>
         <div class="hero__card site-rise" style="--i: 2">
             <picture>
                 <source v-if="photoMobile" media="(max-width: 768px)" :srcset="photoMobile" />
-                <img class="hero__photo" :src="photo" alt="" />
+                <img class="hero__photo" :src="photo" alt="" :style="{ '--focus': focusMobile }" />
             </picture>
-            <img class="hero__phone" :src="phone" :alt="phoneAlt" />
+            <div v-if="phone" class="hero__phone">
+                <SiteLoopVideo v-if="phoneVideo" class="hero__screen" :src="phoneVideo" :poster="phonePoster" :label="phoneAlt" decorative />
+                <img :src="phone" :alt="phoneVideo ? '' : phoneAlt" />
+            </div>
         </div>
     </section>
 </template>
 
 <script setup>
     defineProps({
-        subtitle: { type: String, required: true },
+        subtitle: { type: String, default: "" },
         photo: { type: String, required: true },
         photoMobile: { type: String, default: "" },
-        phone: { type: String, required: true },
+        focusMobile: { type: String, default: "62% 50%" }, // 手機版照片的對焦位置
+        phone: { type: String, default: "" },
+        phoneVideo: { type: String, default: "" }, // 有影片時，phone 放螢幕透明的手機外框
+        phonePoster: { type: String, default: "" },
         phoneAlt: { type: String, default: "" },
     });
 </script>
@@ -42,6 +48,9 @@
         color: var(--s-ink);
         white-space: nowrap;
     }
+    .hero__subtitle :slotted(span:not(.en)) {
+        display: inline-block; /* 只在詞組之間換行 */
+    }
     .hero__card {
         position: relative;
         width: min(var(--s-wide), 100% - 80px);
@@ -62,6 +71,19 @@
         width: 340px;
         height: auto;
         animation: hero-phone 0.7s var(--s-ease) 0.45s backwards;
+    }
+    .hero__phone img {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    /* 影片對齊 laeta_frame.png 的螢幕位置 */
+    .hero__phone .hero__screen {
+        position: absolute;
+        left: 7.24%;
+        top: 3.41%;
+        width: 85.2%;
     }
     @keyframes hero-phone {
         from {
@@ -97,7 +119,7 @@
             margin-top: 28px;
         }
         .hero__photo {
-            object-position: 62% 50%;
+            object-position: var(--focus);
         }
         .hero__phone {
             right: 20px;

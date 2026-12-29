@@ -1,5 +1,4 @@
-/* 新風格的共用樣式。全部掛在 .site 底下，只有用 layouts/site.vue 的頁面會套用。
-   新頁面加上 definePageMeta({ layout: "site" }) 就能使用。 */
+/* 全站共用樣式，全部掛在 .site 底下（layouts/default.vue）。 */
 
 /* ---------- 變數與底色 ---------- */
 .site-body {
@@ -189,6 +188,20 @@
     margin: 0;
     padding-left: 1.3em;
 }
+.site-prose ol {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 1.5em;
+}
+.site-prose strong {
+    font-weight: 500;
+    color: var(--s-ink);
+}
+.site-prose .site-accent {
+    font-weight: 500;
+    color: var(--s-accent);
+}
 .site-prose a {
     color: var(--s-accent);
     font-weight: 500;
@@ -223,7 +236,8 @@
 .site-statement span:not(.en) {
     display: inline-block;
 }
-.site-accent {
+.site-accent,
+.site-statement .site-accent {
     color: var(--s-accent);
 }
 
@@ -237,6 +251,41 @@
 .site-stack {
     display: grid;
     gap: 32px;
+}
+/* 並排的圖片卡片：文件類圖片留白，照片加 --photo 貼齊卡片 */
+.site-figures {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+    gap: 24px;
+}
+.site-figure {
+    display: grid;
+    align-items: center;
+    padding: 32px;
+}
+.site-figure img {
+    border-radius: 8px;
+}
+.site-figure--photo {
+    align-items: stretch;
+    padding: 0;
+}
+.site-figure--photo .zoom-image,
+.site .site-figure--photo .zoom-image img {
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+}
+.site-figure--photo .zoom-image__hint {
+    right: 16px;
+    bottom: 16px;
+}
+/* 單張大照片 */
+.site-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--s-radius);
 }
 .site-top {
     justify-self: center;
@@ -301,6 +350,23 @@
     .site-stack {
         gap: 20px;
         margin-inline: -8px;
+    }
+    .site-figures {
+        gap: 20px;
+        margin-inline: -8px;
+    }
+    .site-figure:not(.site-figure--photo) {
+        padding: 20px;
+    }
+    .site-photo {
+        width: calc(100% + 16px);
+        max-width: none;
+        margin-inline: -8px;
+    }
+}
+@media (max-width: 576px) {
+    .site-figures {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 @media (prefers-reduced-motion: reduce) {

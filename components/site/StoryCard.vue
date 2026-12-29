@@ -6,6 +6,10 @@
             <h3 class="site-subtitle">{{ title }}</h3>
             <p>{{ description }}</p>
             <blockquote v-if="quote" class="story__quote">{{ quote }}</blockquote>
+            <p v-if="quoteAuthor" class="story__author">{{ quoteAuthor }}</p>
+        </div>
+        <div v-if="note" class="story__note site-prose">
+            <p><strong>{{ noteLabel }}：</strong>{{ note }}</p>
         </div>
     </article>
 </template>
@@ -15,6 +19,10 @@
         title: { type: String, required: true },
         description: { type: String, default: "" },
         quote: { type: String, default: "" },
+        quoteAuthor: { type: String, default: "" },
+        // 卡片底部整行的重點，例如 Insight、User Story
+        noteLabel: { type: String, default: "Insight" },
+        note: { type: String, default: "" },
         imgSrc: { type: String, required: true },
         imgAlt: { type: String, default: "" },
         reverse: { type: Boolean, default: false },
@@ -48,7 +56,25 @@
         color: var(--s-accent);
         text-wrap: pretty;
     }
+    .story__text .story__author {
+        font-size: 15px;
+    }
+    .story__author::before {
+        content: "— ";
+    }
+    .story__note {
+        grid-column: 1 / -1;
+        order: 3;
+        padding: 28px 56px;
+        border-top: 1px solid var(--s-line);
+    }
+    .story:has(.story__note) .story__img {
+        min-height: 400px;
+    }
     @media (max-width: 1100px) {
+        .story__note {
+            padding: 24px 40px;
+        }
         .story__text {
             padding: 40px;
         }
@@ -60,9 +86,12 @@
         .story--reverse .story__img {
             order: 0;
         }
-        .story__img {
+        .story .story__img {
             height: auto;
             min-height: 0;
+        }
+        .story__note {
+            padding: 20px 24px 24px;
         }
         .story__text {
             padding: 28px 24px 32px;

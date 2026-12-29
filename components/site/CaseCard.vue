@@ -6,6 +6,7 @@
                 <NuxtLink :to="link" :target="external ? '_blank' : undefined" class="case-card__link" @click="trackCard"><template v-for="(part, i) in title.split('—')" :key="i"><span v-if="i" class="case-card__dash">—</span><span class="case-card__part" :class="{ en: isLatin(part) }">{{ part }}</span></template></NuxtLink>
             </h3>
             <p class="case-card__desc">{{ description }}</p>
+            <p v-if="facts" class="case-card__facts">{{ facts }}</p>
             <span class="case-card__more" aria-hidden="true">Learn More</span>
         </div>
         <div class="case-card__visual">
@@ -21,6 +22,7 @@
         title: { type: String, required: true },
         description: { type: String, required: true },
         link: { type: String, required: true },
+        facts: { type: String, default: "" }, // 角色與成果，一行
         // top：文字在上、圖在下；left / right：文字在左或右
         layout: { type: String, default: "left" },
         tint: { type: String, default: "" }, // 卡片底色
@@ -76,6 +78,7 @@
         max-width: 33em;
     }
     .case-card--top .case-card__more {
+        grid-area: 2 / 2 / span 2;
         margin-top: 0;
     }
 
@@ -126,6 +129,15 @@
         font-size: 17px;
         line-height: 1.75;
         color: var(--s-muted);
+        text-wrap: pretty;
+    }
+    .case-card__facts {
+        margin: 12px 0 0;
+        font-family: var(--s-body);
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.75;
+        color: var(--s-ink);
         text-wrap: pretty;
     }
     .case-card__more {
