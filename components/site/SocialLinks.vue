@@ -13,7 +13,7 @@
 </template>
 
 <script setup>
-    const track = (platform) => useTrackEvent("select_content", { content_type: "social_link", item_id: platform });
+    const track = (platform) => useTrackEvent("select_content", { content_type: "social_link", content_id: platform, item_id: platform });
 </script>
 
 <style module>

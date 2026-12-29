@@ -17,6 +17,7 @@
     const trackResumeClick = () => {
         useTrackEvent("select_content", {
             content_type: "resume_link",
+            content_id: "roger_resume",
             item_id: "roger_resume",
         });
     };
