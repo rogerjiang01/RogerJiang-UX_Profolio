@@ -1,0 +1,294 @@
+/* 新風格的共用樣式。全部掛在 .site 底下，只有用 layouts/site.vue 的頁面會套用。
+   新頁面加上 definePageMeta({ layout: "site" }) 就能使用。 */
+
+/* ---------- 變數與底色 ---------- */
+.site-body {
+    background: #f9f9f9;
+}
+
+.site {
+    --s-bg: #f9f9f9;
+    --s-ink: #3a3a3c;
+    --s-muted: #6b6b70;
+    --s-accent: #0b7a8c; /* 現有主色加深一階，小字在淺底上才夠清楚 */
+    --s-tint: #edf5f6; /* 重點句和圖片展示區的底色 */
+    --s-line: rgba(0, 0, 0, 0.06);
+    --s-radius: 16px;
+    --s-gutter: 80px;
+    --s-wide: 1120px;
+    --s-ease: cubic-bezier(0.21, 0.47, 0.32, 0.98);
+    --s-body: "Noto Sans TC", system-ui, sans-serif;
+    --s-title: "Noto Serif TC", serif; /* 只用在大字 */
+    --s-title-weight: 600;
+    --s-en: "Kaisei Opti", serif; /* 大字裡的英文 */
+
+    background: var(--s-bg);
+    min-height: 100vh;
+    overflow-x: clip;
+    font-synthesis: none; /* 不讓瀏覽器硬加粗或硬傾斜 */
+}
+.site .en {
+    font-family: var(--s-en);
+    font-size: 0.97em; /* 和中文看起來一樣高 */
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1; /* 不撐開中文行高 */
+}
+.site-column {
+    width: min(var(--s-wide), 100% - var(--s-gutter));
+    margin-inline: auto;
+}
+
+/* ---------- 動畫 ---------- */
+/* 進場：載入時由下淡入一次 */
+@keyframes site-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+.site-rise {
+    animation: site-rise 0.5s var(--s-ease) backwards;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+}
+
+.site a:focus-visible,
+.site button:focus-visible {
+    outline: 2px solid var(--s-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ---------- 導覽列與頁尾 ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(249, 249, 249, 0.86);
+    backdrop-filter: blur(10px);
+}
+.site-header__nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 80px;
+}
+.site-header__logo {
+    margin-right: auto;
+}
+.site-header__logo img {
+    display: block;
+    width: 35px;
+    height: 48px;
+}
+.site-header__link {
+    padding: 12px 0;
+    font-family: var(--s-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--s-ink);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.site-header__link:hover {
+    color: var(--s-accent);
+}
+
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 40px 0 56px;
+    border-top: 2px solid var(--s-line);
+}
+.site-footer p {
+    margin: 0;
+    font-family: var(--s-body);
+    font-size: 14px;
+    color: var(--s-muted);
+}
+
+/* ---------- 內容區塊 ---------- */
+.site-section {
+    display: grid;
+    gap: 56px;
+    margin-block: 144px;
+}
+/* 左邊標題、右邊內文 */
+.site-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 720px);
+    column-gap: 48px;
+    align-items: start;
+}
+.site-row__end {
+    grid-column: -2; /* 沒有標題的內文，對齊右欄 */
+}
+.site-title {
+    margin: 0;
+    font-family: var(--s-title);
+    font-size: 36px;
+    font-weight: var(--s-title-weight);
+    line-height: 1.35;
+    color: var(--s-ink);
+}
+.site-title span {
+    display: inline-block; /* 只在詞組之間換行 */
+}
+.site-subtitle {
+    margin: 0;
+    font-family: var(--s-title);
+    font-size: 26px;
+    font-weight: var(--s-title-weight);
+    line-height: 1.45;
+    color: var(--s-ink);
+}
+.site-prose {
+    display: grid;
+    gap: 20px;
+}
+.site-prose p,
+.site-prose li {
+    margin: 0;
+    font-family: var(--s-body);
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--s-muted);
+}
+.site-prose .site-lead {
+    font-family: var(--s-title);
+    font-size: 30px;
+    font-weight: var(--s-title-weight);
+    line-height: 1.55;
+    color: var(--s-ink);
+    text-wrap: balance;
+}
+.site-prose ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 1.3em;
+}
+.site-prose a {
+    color: var(--s-accent);
+    font-weight: 500;
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+}
+.site-prose a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+/* 重點句：大字明體，放在淺色圓角卡片裡 */
+.site-statement {
+    display: grid;
+    gap: 24px;
+    padding: 72px 80px;
+    border-radius: var(--s-radius);
+    background: var(--s-tint);
+}
+.site-statement p {
+    max-width: 29em;
+    margin: 0;
+    font-family: var(--s-title);
+    font-size: 28px;
+    font-weight: var(--s-title-weight);
+    line-height: 1.65;
+    color: var(--s-ink);
+    text-wrap: balance;
+}
+/* 大字用 <span> 包住每個分句，放不下時整句換到下一行，不從中間斷開 */
+.site-lead span:not(.en),
+.site-statement span:not(.en) {
+    display: inline-block;
+}
+.site-accent {
+    color: var(--s-accent);
+}
+
+/* 卡片：底色和頁面相同、細框、圓角 */
+.site-card {
+    overflow: hidden;
+    border: 1px solid var(--s-line);
+    border-radius: var(--s-radius);
+    background: var(--s-bg);
+}
+.site-stack {
+    display: grid;
+    gap: 32px;
+}
+.site-top {
+    justify-self: center;
+    margin-top: 24px;
+}
+.site-top img {
+    display: block;
+    width: 48px;
+    height: 48px;
+}
+
+@media (min-width: 769px) {
+    .site-prose p {
+        text-wrap: pretty;
+    }
+}
+@media (max-width: 1100px) and (min-width: 769px) {
+    .site-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    .site-statement {
+        padding: 56px;
+    }
+}
+@media (max-width: 768px) {
+    .site {
+        --s-gutter: 48px;
+    }
+    .site-header__nav {
+        height: 68px;
+        gap: 24px;
+    }
+    .site-section {
+        gap: 32px;
+        margin-block: 88px;
+    }
+    .site-row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 24px;
+    }
+    .site-title {
+        font-size: 28px;
+    }
+    .site-subtitle {
+        font-size: 22px;
+    }
+    .site-prose p,
+    .site-prose li {
+        font-size: 16px;
+    }
+    .site-prose .site-lead {
+        font-size: 24px;
+    }
+    .site-statement {
+        gap: 20px;
+        margin-inline: -8px;
+        padding: 40px 28px;
+    }
+    .site-statement p {
+        font-size: 22px;
+    }
+    .site-stack {
+        gap: 20px;
+        margin-inline: -8px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site *,
+    .site-rise {
+        animation: none !important;
+        transition: none !important;
+    }
+}

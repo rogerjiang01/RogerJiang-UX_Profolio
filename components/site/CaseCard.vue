@@ -3,7 +3,7 @@
     <article class="case-card" :class="`case-card--${layout}`">
         <div class="case-card__text">
             <h3 class="case-card__title">
-                <NuxtLink :to="link" class="case-card__link"><template v-for="(part, i) in title.split('—')" :key="i"><span v-if="i" class="case-card__dash">—</span><span class="case-card__part" :class="{ en: isLatin(part) }">{{ part }}</span></template></NuxtLink>
+                <NuxtLink :to="link" class="case-card__link" @click="trackCard"><template v-for="(part, i) in title.split('—')" :key="i"><span v-if="i" class="case-card__dash">—</span><span class="case-card__part" :class="{ en: isLatin(part) }">{{ part }}</span></template></NuxtLink>
             </h3>
             <p class="case-card__desc">{{ description }}</p>
             <span class="case-card__more" aria-hidden="true">Learn More</span>
@@ -17,13 +17,15 @@
 <script setup>
     const isLatin = (text) => /^[\x20-\x7e]+$/.test(text);
 
-    defineProps({
+    const props = defineProps({
         title: { type: String, required: true },
         description: { type: String, required: true },
         link: { type: String, required: true },
         // top：文字在上、圖在下；left / right：文字在左或右
         layout: { type: String, default: "left" },
     });
+
+    const trackCard = () => useTrackEvent("select_content", { content_type: "project_card", item_id: props.title });
 </script>
 
 <style scoped>

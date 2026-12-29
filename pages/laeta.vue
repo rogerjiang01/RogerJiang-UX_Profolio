@@ -1,27 +1,21 @@
 <template>
-    <div class="page-laeta">
-        <!-- Header 已在 default layout 中提供 -->
-        <case-hero />
+    <div>
+        <SiteCaseHero subtitle="讓手沖紀錄跟上沖煮當下的節奏" photo="/images/laeta/laeta_hero_desktop.jpg" photo-mobile="/images/laeta/laeta_hero_mobile.jpg" phone="/images/laeta/laeta_mockup.png" phone-alt="Laeta 碼錶注水中的畫面">
+            <!-- Logo 本身就是「Laeta」字樣；原檔是米白色，這裡用同一個檔案當遮罩換成深色 -->
+            <template #title><span class="logo" role="img" aria-label="Laeta"></span></template>
+        </SiteCaseHero>
 
-        <problem-section />
-
-        <research-section />
-
-        <events-section />
-
-        <design-section />
-
-        <final-section />
-
-        <process-section />
-
-        <reflection-section />
-        <!-- Footer 已在 default layout 中提供 -->
+        <ProblemSection />
+        <ResearchSection />
+        <EventsSection />
+        <DesignSection />
+        <FinalSection />
+        <ProcessSection />
+        <ReflectionSection />
     </div>
 </template>
 
 <script setup>
-    import CaseHero from "~/components/caseHero-laeta.vue";
     import ProblemSection from "~/components/ProblemSection-laeta.vue";
     import ResearchSection from "~/components/ResearchSection-laeta.vue";
     import EventsSection from "~/components/EventsSection-laeta.vue";
@@ -29,4 +23,21 @@
     import FinalSection from "~/components/FinalSection-laeta.vue";
     import ProcessSection from "~/components/ProcessSection-laeta.vue";
     import ReflectionSection from "~/components/ReflectionSection-laeta.vue";
+
+    definePageMeta({ layout: "site" });
 </script>
+
+<style scoped>
+    .logo {
+        display: block;
+        width: 160px;
+        aspect-ratio: 189 / 52;
+        background: var(--s-ink);
+        mask: url("/images/laeta/laeta_logo.svg") left center / contain no-repeat;
+    }
+    @media (max-width: 768px) {
+        .logo {
+            width: 120px;
+        }
+    }
+</style>

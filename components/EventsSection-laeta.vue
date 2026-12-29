@@ -1,29 +1,24 @@
 <template>
-    <section id="Events-section" aria-labelledby="events-title">
-        <!-- 章節標題 -->
-        <div class="container">
-            <h3 id="events-title" class="events-title">讓我重新思考的三個事件</h3>
+    <section id="Events-section" class="site-section site-column" aria-labelledby="events-title">
+        <SiteReveal>
+            <h2 id="events-title" class="site-title"><span>讓我重新思考的</span><span>三個事件</span></h2>
+        </SiteReveal>
+
+        <div class="site-stack">
+            <SiteReveal v-for="(item, index) in events" :key="item.title">
+                <SiteStoryCard v-bind="item" :reverse="index % 2 === 1" />
+            </SiteReveal>
         </div>
 
-        <!-- 事件卡片（同 ResearchSection 的訪談） -->
-        <article class="events-container">
-            <div class="container">
-                <PersonaCard v-for="(item, index) in events" :key="item.title" v-bind="item" :reverse="index % 2 === 1" />
-            </div>
-        </article>
-
-        <!-- 總結（同 ResearchSection 的洞察） -->
-        <article>
-            <div class="container">
+        <SiteReveal class="site-row">
+            <div class="site-prose site-row__end">
                 <p>前兩件事讓我發現原本的定位有問題，於是開始製作碼錶；老闆試用後的回饋，讓我更確定這個方向。沖煮當下會一直依據當下的情境去做調整，但這些調整又很難記下，沖完再回想填寫通常數字並不符合真實狀況。</p>
             </div>
-        </article>
+        </SiteReveal>
     </section>
 </template>
 
 <script setup>
-    import PersonaCard from "~/components/PersonaCard-laeta.vue";
-
     const events = [
         {
             title: "一、5 秒的差別喝得出來。",
@@ -47,32 +42,3 @@
         },
     ];
 </script>
-
-<style scoped>
-    #Events-section {
-        margin: 100px 0;
-    }
-
-    /* 章節標題 */
-    .events-title {
-        font-weight: var(--en-h4-weight);
-        margin-bottom: 64px;
-        text-align: center;
-    }
-
-    article {
-        margin: 64px 0;
-    }
-
-    /* 事件卡片 */
-    .events-container {
-        padding: 64px 0;
-        background-color: var(--gray-100);
-    }
-    .events-container .persona-card:first-child {
-        margin-top: 0;
-    }
-    .events-container .persona-card:last-child {
-        margin-bottom: 0;
-    }
-</style>
