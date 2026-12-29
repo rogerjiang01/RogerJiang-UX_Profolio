@@ -23,6 +23,8 @@
 <script setup>
     import Hero from "~/components/Hero.vue";
     import ProjectCard from "~/components/projectCard.vue";
+
+    usePageMeta({ description: "Roger Jiang 的設計作品集：從定義問題、在限制下做取捨，到把設計親手做成可用的產品。", image: "/og/home.jpg", path: "/" });
 </script>
 
 <style scoped>

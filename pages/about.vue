@@ -31,6 +31,8 @@
 </template>
 
 <script setup>
+    usePageMeta({ title: "關於我", description: "Roger Jiang 的背景、工作方式與聯絡方式。", image: "/og/about.jpg", path: "/about" });
+
     const trackResumeClick = () => {
         useTrackEvent("select_content", {
             content_type: "resume_link",

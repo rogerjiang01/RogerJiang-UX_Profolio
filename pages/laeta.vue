@@ -29,4 +29,6 @@
     import FinalSection from "~/components/FinalSection-laeta.vue";
     import ProcessSection from "~/components/ProcessSection-laeta.vue";
     import ReflectionSection from "~/components/ReflectionSection-laeta.vue";
+
+    usePageMeta({ title: "Laeta", description: "為手沖咖啡愛好者設計一款紀錄 App，在沖煮當下，用最小的摩擦力做到最精準的紀錄。", image: "/og/laeta.jpg", path: "/laeta" });
 </script>
