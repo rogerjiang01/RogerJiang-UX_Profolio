@@ -72,7 +72,7 @@
         position: fixed;
         inset: 0;
         display: flex;
-        align-items: center;
+        align-items: safe center;
         justify-content: center;
         background-color: rgba(0, 0, 0, 0.7); /* 半透明黑色遮罩 */
         z-index: 9999;
@@ -84,7 +84,6 @@
     .lightbox-container {
         position: relative;
         max-width: 95vw;
-        max-height: 95vh;
         display: flex;
         align-items: center;
         justify-content: center;

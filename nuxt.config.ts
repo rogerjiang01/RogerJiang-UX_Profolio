@@ -31,10 +31,6 @@ export default defineNuxtConfig({
                     href: "https://fonts.gstatic.com",
                     crossorigin: "",
                 },
-                {
-                    href: "https://fonts.googleapis.com/css2?family=PT+Serif+Caption&family=Open+Sans:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Inter&display=swap",
-                    rel: "stylesheet",
-                },
             ],
             // ✅ 這裡原本的 GA script 全部移除，不再手動塞 gtag.js
             // script: []  ← 直接省略即可

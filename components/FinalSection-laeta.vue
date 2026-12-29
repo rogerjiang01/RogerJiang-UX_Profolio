@@ -1,21 +1,18 @@
 <template>
-    <section id="Final-section" aria-labelledby="final-title">
-        <div class="container">
-            <h3 id="final-title" class="final-title">成品展示 Final Solution</h3>
+    <section id="Final-section" class="site-section site-column" aria-labelledby="final-title">
+        <SiteReveal>
+            <h2 id="final-title" class="site-title"><span>成品展示</span> <span class="en">Final Solution</span></h2>
+        </SiteReveal>
 
-            <div class="feature-screens">
-                <MediaCard v-for="item in screens" :key="item.title" v-bind="item" @open="openLightbox(item)" />
-            </div>
+        <div class="screens">
+            <SiteReveal v-for="item in screens" :key="item.title" class="screens__item">
+                <SiteMediaCard v-bind="item" />
+            </SiteReveal>
         </div>
-        <ImageLightbox :show="lightboxOpen" :image="lightboxImage" :alt="lightboxAlt" @update:show="(val) => (lightboxOpen = val)" />
     </section>
 </template>
 
 <script setup>
-    import { ref } from "vue";
-    import MediaCard from "~/components/MediaCard-laeta.vue";
-    import ImageLightbox from "~/components/ImageLightbox.vue";
-
     const screens = [
         { title: "總覽", description: "本週目標、最近沖煮和累計紀錄集中在一頁，打開就能掌握最近的沖煮狀況。", imgSrc: "/images/laeta/final_overview.png" },
         { title: "沖煮碼錶", description: "點一下切換注水和停水，沖完按「填入紀錄」，每段時間就會帶進紀錄裡。", videoSrc: "/_videos/laeta/stopwatch.mp4" },
@@ -24,47 +21,31 @@
         { title: "豆子列表", description: "收集喝過的豆子並且顯示養豆天數，掌握最佳賞味期間。", imgSrc: "/images/laeta/final_beans.png" },
         { title: "豆袋辨識", description: "拍下豆袋即可透過影像辨識依照欄位填寫資訊。", videoSrc: "/_videos/laeta/bean_scan.mp4" },
     ];
-
-    const lightboxOpen = ref(false);
-    const lightboxImage = ref("");
-    const lightboxAlt = ref("");
-
-    function openLightbox(item) {
-        lightboxImage.value = item.imgSrc;
-        lightboxAlt.value = item.title;
-        lightboxOpen.value = true;
-    }
 </script>
 
 <style scoped>
-    #Final-section {
-        padding: 100px 0;
-    }
-
-    /* 章節標題 */
-    .final-title {
-        font-weight: var(--en-h4-weight);
-        margin-bottom: 64px;
-        text-align: center;
-    }
-
-    /* 三欄（同 FinalSection 的 feature-videos） */
-    .feature-screens {
+    .screens {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 96px;
+        gap: 24px;
     }
-    @media (max-width: 992px) {
-        .feature-screens {
+    .screens__item {
+        display: grid; /* 同一排的卡片等高 */
+    }
+    @media (max-width: 1100px) {
+        .screens {
             grid-template-columns: repeat(2, 1fr);
         }
     }
     @media (max-width: 768px) {
-        #Final-section {
-            padding: 64px 0;
+        .screens {
+            gap: 20px;
+            margin-inline: -8px;
         }
-        .feature-screens {
-            grid-template-columns: 1fr;
+    }
+    @media (max-width: 576px) {
+        .screens {
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 </style>
