@@ -12,6 +12,8 @@
 
 <script setup>
     import Working from "~/components/Working.vue";
+
+    usePageMeta({ title: "Interior 切版練習", description: "使用 HTML 與 CSS3 的網站切版練習。", image: "/og/interior.jpg", path: "/interior" });
 </script>
 
 <style scoped>

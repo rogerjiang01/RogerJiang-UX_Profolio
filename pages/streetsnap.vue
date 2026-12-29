@@ -21,6 +21,8 @@
     import DesignSection from "~/components/DesignSection-streetsnap.vue";
     // import FinalSection from "~/components/FinalSection.vue";
 
+    usePageMeta({ title: "StreetSnap", description: "為街頭攝影設計的概念 App。", image: "/og/streetsnap.jpg", path: "/streetsnap" });
+
     definePageMeta({
         // 你可以在這加入 meta 等
     });
