@@ -55,7 +55,7 @@
 </template>
 
 <script setup>
-    const track = (type, id) => useTrackEvent("select_content", { content_type: type, item_id: id });
+    const track = (type, id) => useTrackEvent("select_content", { content_type: type, content_id: id, item_id: id });
 
     usePageMeta({ description: "Roger Jiang 的設計作品集：從定義問題、在限制下做取捨，到把設計親手做成可用的產品。", image: "/og/home.jpg", path: "/" });
 </script>

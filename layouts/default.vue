@@ -27,7 +27,7 @@
 <script setup>
     import "~/assets/css/site.css";
 
-    const track = (type, id) => useTrackEvent("select_content", { content_type: type, item_id: id });
+    const track = (type, id) => useTrackEvent("select_content", { content_type: type, content_id: id, item_id: id });
 
     useHead({
         bodyAttrs: { class: "site-body" },

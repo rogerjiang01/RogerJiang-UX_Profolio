@@ -33,7 +33,7 @@
     });
 
     const external = props.link.startsWith("http");
-    const trackCard = () => useTrackEvent("select_content", { content_type: "project_card", item_id: props.title });
+    const trackCard = () => useTrackEvent("select_content", { content_type: "project_card", content_id: props.title, item_id: props.title });
 </script>
 
 <style scoped>
