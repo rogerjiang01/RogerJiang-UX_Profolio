@@ -3,7 +3,7 @@
     <article class="case-card" :class="`case-card--${layout}`">
         <div class="case-card__text">
             <h3 class="case-card__title">
-                <NuxtLink :to="link" class="case-card__link"><template v-for="(part, i) in title.split('—')" :key="i"><span v-if="i" class="case-card__dash">—</span><span class="case-card__part">{{ part }}</span></template></NuxtLink>
+                <NuxtLink :to="link" class="case-card__link"><template v-for="(part, i) in title.split('—')" :key="i"><span v-if="i" class="case-card__dash">—</span><span class="case-card__part" :class="{ en: isLatin(part) }">{{ part }}</span></template></NuxtLink>
             </h3>
             <p class="case-card__desc">{{ description }}</p>
             <span class="case-card__more" aria-hidden="true">Learn More</span>
@@ -15,6 +15,8 @@
 </template>
 
 <script setup>
+    const isLatin = (text) => /^[\x20-\x7e]+$/.test(text);
+
     defineProps({
         title: { type: String, required: true },
         description: { type: String, required: true },
@@ -87,9 +89,9 @@
         text-decoration: none;
         transition: color 0.15s;
     }
-    /* 破折號改用中文字體，Gloock 的太細 */
+    /* 破折號用中文字體，和中文筆畫一致 */
     .case-card__dash {
-        font-family: var(--s-cjk);
+        font-family: var(--s-title);
     }
     .case-card__part {
         display: inline-block; /* 換行時只斷在破折號後面 */

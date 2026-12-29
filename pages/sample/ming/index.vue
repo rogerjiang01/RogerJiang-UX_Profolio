@@ -1,13 +1,12 @@
 <template>
     <div>
-        <section class="intro sample-column">
-            <div class="intro__head">
-                <h1 class="intro__name sample-rise">Roger Jiang<span>UX Designer</span></h1>
-                <img class="intro__portrait sample-rise" style="--i: 1" src="/images/portrait.png" alt="Roger Jiang portrait" width="1800" height="2400" />
-            </div>
+        <section class="intro sample-column" :class="`intro--${photo}`">
+            <h1 class="intro__name sample-rise"><span class="en">Roger Jiang</span><span class="en intro__role">UX Designer</span></h1>
+            <img v-if="photo === 'cutout'" class="intro__photo sample-rise" style="--i: 1" src="/images/portrait.png" alt="Roger Jiang portrait" />
+            <img v-else class="intro__photo sample-rise" style="--i: 1" src="/images/about_me.jpg" alt="Roger Jiang portrait" />
 
-            <!-- 每段寫在同一行，避免換行在標點前後產生空格 -->
-            <p class="intro__lead sample-rise" style="--i: 2">近期獨立開發 <NuxtLink :to="`${base}/laeta`">Laeta</NuxtLink>，一款為手沖咖啡愛好者設計的紀錄 App。</p>
+            <!-- 每段寫在同一行，避免換行在標點前後產生空格；標題只在詞組之間換行 -->
+            <p class="intro__lead sample-rise" style="--i: 2"><span>近期獨立開發 <NuxtLink class="en" :to="to('/sample/ming/laeta')">Laeta</NuxtLink>，</span><span><span>一款為手沖咖啡愛好者</span><span>設計的紀錄 <span class="en">App</span>。</span></span></p>
             <div class="intro__body sample-rise" style="--i: 3">
                 <p>過去曾參與 <NuxtLink to="/reframe">Reframe</NuxtLink> 一站式健身飲食平台的設計專案，並完成 <NuxtLink to="/streetsnap">StreetSnap</NuxtLink> 街頭攝影概念 App、<NuxtLink to="/cafe_menu">蒔在</NuxtLink>咖啡廳菜單設計與 <NuxtLink to="/interior">Interior</NuxtLink> 網站切版練習。</p>
                 <p>我喜歡從人與環境的互動中尋找設計的意義，設計出能真實地回應使用者生活的作品。<span class="nowrap">👉 <NuxtLink to="/about">關於我</NuxtLink></span></p>
@@ -16,10 +15,10 @@
         </section>
 
         <section id="Work" class="work">
-            <h2 class="work__title sample-column">Work</h2>
+            <h2 class="work__title sample-column"><span class="en">Work</span></h2>
 
             <SampleReveal>
-                <SampleCaseCard title="Laeta" description="為手沖咖啡愛好者設計一款紀錄 App，在沖煮當下，用最小的摩擦力做到最精準的紀錄。" :link="`${base}/laeta`" layout="top">
+                <SampleCaseCard title="Laeta" description="為手沖咖啡愛好者設計一款紀錄 App，在沖煮當下，用最小的摩擦力做到最精準的紀錄。" :link="to('/sample/ming/laeta')" layout="top">
                     <div class="phones is-object">
                         <img src="/images/laeta/final_overview.png" alt="" width="600" height="1212" />
                         <video ref="video" src="/_videos/laeta/stopwatch.mp4" poster="/images/laeta/stopwatch_pouring.png" loop muted playsinline preload="metadata" aria-label="Laeta 碼錶" />
@@ -57,10 +56,9 @@
 </template>
 
 <script setup>
-    definePageMeta({ layout: "sample", validate: (route) => ["ming", "hei"].includes(route.params.font) });
+    definePageMeta({ layout: "sample" });
 
-    const route = useRoute();
-    const base = computed(() => `/sample/${route.params.font}`);
+    const { photo, to } = useSample();
 
     // 不用 autoplay 屬性：開啟「減少動態效果」時停在封面圖，離開畫面就暫停
     const video = ref(null);
@@ -78,50 +76,81 @@
 
 <style scoped>
     .intro {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "name photo" "lead lead" "body body";
+        align-items: end;
+        column-gap: 24px;
         padding: 40px 0 72px;
     }
-    .intro__head {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 24px;
-        margin-bottom: 32px;
-    }
-    .nowrap,
-    .intro__name {
+    .nowrap {
         white-space: nowrap;
     }
     .intro__name {
-        margin: 0;
-        font-family: var(--s-title);
+        grid-area: name;
+        margin: 0 0 32px;
         font-size: 64px;
-        font-weight: 400;
         line-height: 1.08;
-        letter-spacing: -0.02em;
         color: var(--s-ink);
+        white-space: nowrap;
     }
-    .intro__name span {
+    .intro__name .en {
         display: block;
+        line-height: 1.08;
+    }
+    .intro__role {
         color: var(--s-accent);
     }
-    .intro__portrait {
-        width: 200px;
-        height: auto;
-        aspect-ratio: 1800 / 1760; /* 裁掉去背圖上下的透明邊 */
+    .intro__photo {
+        grid-area: photo;
+        margin-bottom: 32px;
         object-fit: cover;
-        object-position: 50% 58%;
-        flex: none;
-        scale: -1 1; /* 沿用現有首頁的左右翻轉 */
     }
     .intro__lead {
+        grid-area: lead;
         margin: 0 0 24px;
         font-family: var(--s-title);
         font-size: 30px;
         font-weight: var(--s-title-weight);
         line-height: 1.5;
         color: var(--s-ink);
-        text-wrap: balance;
     }
+    .intro__lead span:not(.en) {
+        display: inline-block;
+    }
+    .intro__body {
+        grid-area: body;
+    }
+
+    /* 照片 A：圓底去背（沿用現有首頁的圖和左右翻轉） */
+    .intro--cutout .intro__photo {
+        width: 200px;
+        aspect-ratio: 1800 / 1760; /* 裁掉去背圖上下的透明邊 */
+        object-position: 50% 58%;
+        scale: -1 1;
+    }
+    /* 照片 B：和案例卡片同樣圓角的直式小照片 */
+    .intro--card .intro__photo {
+        width: 184px;
+        aspect-ratio: 4 / 5;
+        object-position: 50% 30%;
+        border-radius: var(--s-radius);
+    }
+    /* 照片 C：大張直式，和文字左右並排 */
+    .intro--large {
+        grid-template-columns: minmax(0, 1fr) 440px;
+        grid-template-areas: "name photo" "lead photo" "body photo";
+        grid-template-rows: 1fr auto auto;
+        column-gap: 72px;
+    }
+    .intro--large .intro__photo {
+        width: 100%;
+        height: 600px;
+        margin: 0;
+        object-position: 50% 35%;
+        border-radius: var(--s-radius);
+    }
+
     .intro__body p {
         margin: 0 0 16px;
         font-family: var(--s-body);
@@ -148,12 +177,11 @@
         scroll-margin-top: 80px;
     }
     .work__title {
+        width: min(var(--s-column), 100%);
         margin-block: 0 8px;
         padding-top: 56px;
         border-top: 2px solid var(--s-line);
-        font-family: var(--s-title);
         font-size: 36px;
-        font-weight: 400;
         line-height: 1.2;
         color: var(--s-ink);
     }
@@ -207,6 +235,13 @@
     }
 
     @media (max-width: 1100px) {
+        .intro--large {
+            grid-template-columns: minmax(0, 1fr) 38%;
+            column-gap: 32px;
+        }
+        .intro--large .intro__name {
+            font-size: 52px;
+        }
         .phones {
             gap: 24px;
         }
@@ -222,20 +257,34 @@
     @media (max-width: 768px) {
         .intro {
             padding: 32px 0 64px;
-        }
-        .intro__head {
-            gap: 8px;
-            margin-bottom: 28px;
+            column-gap: 8px;
         }
         .intro__name {
+            margin-bottom: 28px;
             font-size: clamp(30px, 9.7vw, 56px);
         }
-        .intro__portrait {
-            width: 116px;
+        .intro__photo {
+            margin-bottom: 28px;
         }
         .intro__lead {
             font-size: 24px;
             margin-bottom: 20px;
+        }
+        .intro--cutout .intro__photo {
+            width: 116px;
+        }
+        .intro--card .intro__photo {
+            width: 112px;
+        }
+        .intro--large {
+            grid-template-columns: 1fr;
+            grid-template-areas: "name" "photo" "lead" "body";
+            grid-template-rows: none;
+        }
+        .intro--large .intro__photo {
+            height: auto;
+            aspect-ratio: 1;
+            margin-bottom: 28px;
         }
         .intro__body p {
             font-size: 16px;

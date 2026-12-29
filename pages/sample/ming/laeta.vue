@@ -36,7 +36,7 @@
     import ProcessSection from "~/components/ProcessSection-laeta.vue";
     import ReflectionSection from "~/components/ReflectionSection-laeta.vue";
 
-    definePageMeta({ layout: "sample", validate: (route) => ["ming", "hei"].includes(route.params.font) });
+    definePageMeta({ layout: "sample" });
 </script>
 
 <style scoped>
