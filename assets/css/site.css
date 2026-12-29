@@ -108,6 +108,12 @@
     align-items: center;
     gap: 4px 28px;
 }
+@media (max-width: 576px) {
+    /* 社群圖示一行，Email 和履歷一行 */
+    .site-footer__contact > :first-child {
+        flex-basis: 100%;
+    }
+}
 .site-footer__contact a:not([aria-label]) {
     padding: 10px 0;
     font-family: var(--s-body);
