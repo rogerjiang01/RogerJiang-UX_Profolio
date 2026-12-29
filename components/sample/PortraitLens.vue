@@ -19,7 +19,7 @@
     const shots = [
         { id: "me", label: "Roger Jiang", shape: "j", src: "/images/sample/roger.jpg", pos: "60% 40%" },
         { id: "laeta", label: "Laeta", shape: "r1", src: "/images/sample/coffee.jpg", pos: "50% 50%" },
-        { id: "reframe", label: "Reframe", shape: "r2", src: "/images/reframe-hero.png", pos: "72% 50%" },
+        { id: "reframe", label: "Reframe", shape: "r2", src: "/images/sample/reframe.jpg", pos: "50% 50%" },
         { id: "streetsnap", label: "StreetSnap", shape: "j", src: "/images/sample/camera.jpg", pos: "50% 50%" },
         { id: "cafe", label: "蒔在", shape: "r1", src: "/images/cafe-menu.jpg", pos: "78% 50%" },
         { id: "interior", label: "Interior", shape: "r2", src: "/images/interior.png", pos: "78% 50%" },
