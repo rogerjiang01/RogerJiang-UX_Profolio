@@ -145,7 +145,7 @@
         margin-block: 0 8px;
         padding-top: 56px;
         border-top: 2px solid var(--s-line);
-        font-size: 36px;
+        font-size: 56px;
         line-height: 1.2;
         color: var(--s-ink);
     }
@@ -248,7 +248,7 @@
         .work__title {
             width: calc(100% - 16px);
             padding-top: 48px;
-            font-size: 28px;
+            font-size: 42px;
         }
         .phones {
             gap: 16px;

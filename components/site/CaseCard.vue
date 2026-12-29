@@ -6,8 +6,10 @@
                 <NuxtLink :to="link" :target="external ? '_blank' : undefined" class="case-card__link" @click="trackCard"><template v-for="(part, i) in title.split('—')" :key="i"><span v-if="i" class="case-card__dash">—</span><span class="case-card__part" :class="{ en: isLatin(part) }">{{ part }}</span></template></NuxtLink>
             </h3>
             <p class="case-card__desc">{{ description }}</p>
-            <p v-if="facts" class="case-card__facts">{{ facts }}</p>
-            <span class="case-card__more" aria-hidden="true">Learn More</span>
+            <div class="case-card__foot">
+                <p class="case-card__facts">{{ facts }}</p>
+                <svg class="case-card__arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 20h14m-6-6 6 6-6 6" /></svg>
+            </div>
         </div>
         <div class="case-card__visual">
             <slot />
@@ -60,34 +62,25 @@
     .case-card__text {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        padding: 48px 28px 48px 48px;
+        padding: 48px 40px 40px;
     }
     .case-card--top .case-card__text {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: end;
-        column-gap: 48px;
-        padding: 56px 56px 48px;
-    }
-    .case-card--top .case-card__title {
-        grid-column: 1 / -1;
+        padding: 56px 56px 40px;
     }
     .case-card--top .case-card__desc {
-        max-width: 33em;
+        max-width: 27em;
     }
-    .case-card--top .case-card__more {
-        grid-area: 2 / 2 / span 2;
-        margin-top: 0;
+    .case-card--top .case-card__foot {
+        margin-top: 40px;
     }
 
+    /* 三個層次：大標題、一句說明、線下方的小字角色與成果 */
     .case-card__title {
-        margin: 0 0 14px;
+        margin: 0 0 20px;
         font-family: var(--s-title);
-        font-size: 36px;
+        font-size: 44px;
         font-weight: var(--s-title-weight);
-        line-height: 1.3;
+        line-height: 1.25;
         color: var(--s-ink);
         text-wrap: balance;
     }
@@ -126,27 +119,45 @@
     .case-card__desc {
         margin: 0;
         font-family: var(--s-body);
-        font-size: 17px;
-        line-height: 1.75;
-        color: var(--s-muted);
-        text-wrap: pretty;
-    }
-    .case-card__facts {
-        margin: 12px 0 0;
-        font-family: var(--s-body);
-        font-size: 15px;
-        font-weight: 500;
+        font-size: 19px;
         line-height: 1.75;
         color: var(--s-ink);
         text-wrap: pretty;
     }
-    .case-card__more {
-        margin-top: 24px;
+    .case-card__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
+    }
+    .case-card__facts {
+        margin: 0;
         font-family: var(--s-body);
-        font-size: 16px;
-        font-weight: 500;
-        line-height: 1.75;
-        color: var(--s-accent);
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--s-muted);
+        text-wrap: pretty;
+    }
+    .case-card__arrow {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--s-accent);
+        fill: none;
+        stroke: #fff;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .case-card__arrow path {
+        transition: transform 0.15s;
+    }
+    .case-card:hover .case-card__arrow path {
+        transform: translateX(3px);
     }
 
     .case-card__visual {
@@ -166,7 +177,7 @@
 
     @media (max-width: 1100px) {
         .case-card__title {
-            font-size: 30px;
+            font-size: 34px;
         }
         .case-card--left {
             grid-template-columns: 42% 1fr;
@@ -179,6 +190,9 @@
         .case-card__text {
             padding: 32px;
         }
+        .case-card__desc {
+            font-size: 17px;
+        }
     }
     @media (max-width: 768px) {
         .case-card.case-card {
@@ -186,19 +200,15 @@
             height: auto;
         }
         .case-card .case-card__text {
-            display: flex;
-            align-items: flex-start;
-            padding: 28px 24px 32px;
+            padding: 32px 24px 24px;
         }
         .case-card__title {
-            font-size: 28px;
-            margin-bottom: 10px;
+            font-size: 34px;
+            margin-bottom: 12px;
         }
-        .case-card__desc {
-            font-size: 16px;
-        }
-        .case-card .case-card__more {
-            margin-top: 16px;
+        .case-card .case-card__foot {
+            margin-top: 28px;
+            padding-top: 16px;
         }
     }
 </style>
