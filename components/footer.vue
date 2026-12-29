@@ -7,7 +7,7 @@
                 <a href="http://www.behance.net/rogerjiang-uxer" class="social-icon" aria-label="Behance" v-html="behanceSvg" target="_blank" rel="noopener noreferrer" @click="trackSocialClick('behance')"></a>
                 <a href="https://www.instagram.com/rogerjiang01?igsh=MWI1eTNuZW83cmd6aA%3D%3D&utm_source=qr" class="social-icon" aria-label="Instagram" v-html="instagramSvg" target="_blank" rel="noopener noreferrer" @click="trackSocialClick('instagram')"></a>
             </div>
-            <p class="copyright">© 2025. All Rights Reserved to Roger Jiang.</p>
+            <p class="copyright">© 2026. All Rights Reserved to Roger Jiang.</p>
         </div>
     </footer>
 </template>

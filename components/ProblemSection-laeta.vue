@@ -2,9 +2,9 @@
     <section id="Problem-section" aria-labelledby="problem-title">
         <div class="problem-section-container container">
             <div class="problem-section__header">
-                <h3 id="problem-title">挑戰 The Challenge</h3>
+                <h3 id="problem-title">The Challenge</h3>
                 <h3 class="problem-section__lead">紀錄每筆手沖參數的門檻高昂，以至於最後放棄紀錄，憑藉感覺去沖煮。</h3>
-                <p>角色｜獨立開發。研究、設計、前端到上線都由我負責</p>
+                <p>角色｜獨立開發。研究、設計、前端到上線</p>
             </div>
             <div class="problem-section__points">
                 <p>自從自己開始手沖咖啡之後，接觸到各式各樣的沖煮法。那些沖煮方法散落在網路世界各處，有些是他人整理的教學影片；有些是咖啡店的沖煮建議；有些則是手沖冠軍透露的獨門做法。有次在聽咖啡podcast訪談時，主持人提問：「你是否有在手沖前為自己的沖煮手法做計劃的紀錄呢？」，接著他說：「如果手沖而不去記錄，那永遠都會像是黑箱無法得到回饋進而無法進步。」</p>
