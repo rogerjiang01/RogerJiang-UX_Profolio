@@ -1,5 +1,18 @@
 <template>
     <div>
+        <section id="Constraint-section" class="site-section site-column" aria-labelledby="constraint-title">
+            <SiteReveal class="site-row">
+                <h2 id="constraint-title" class="site-title">限制</h2>
+                <div class="site-prose">
+                    <p>元件與 skin 沿用現有的技術環境，下單欄位、選項與下單邏輯也沿用現行系統。其中 skin 的限制，是在設計過程中才確認的：我原本以為 skin 可以調整，做完整份設計系統之後，才確認這超出能執行的範圍。</p>
+                </div>
+            </SiteReveal>
+
+            <SiteReveal class="site-statement">
+                <p>因此，<span class="site-accent"><span>我能使用的工具只有</span><span>版面、順序，</span><span>以及少數可以自訂的按鈕。</span></span></p>
+            </SiteReveal>
+        </section>
+
         <section id="Research-section" class="site-section site-column" aria-labelledby="research-title">
             <SiteReveal class="site-row">
                 <h2 id="research-title" class="site-title">研究</h2>
@@ -12,35 +25,31 @@
             </SiteReveal>
         </section>
 
-        <section id="Constraint-section" class="site-section site-column" aria-labelledby="constraint-title">
-            <SiteReveal class="site-row">
-                <h2 id="constraint-title" class="site-title">限制</h2>
-                <div class="site-prose">
-                    <p>元件與 skin 沿用現有的技術環境，下單欄位、選項與下單邏輯也沿用現行系統，設計只能調整介面的配置與呈現。其中 skin 的限制，是在設計過程中才確認的：我原本以為 skin 可以調整，做完整份設計系統之後，才確認這超出能執行的範圍。</p>
-                </div>
-            </SiteReveal>
-
-            <SiteReveal class="site-statement">
-                <p><span>換句話說，</span><span><span>在無法更動 skin 和</span><span>交易邏輯的前提下，</span></span><span class="site-accent"><span>我能使用的工具只有</span><span>版面、順序，</span><span>以及少數可以自訂的按鈕。</span></span></p>
-            </SiteReveal>
-        </section>
-
         <section id="Approach-section" class="site-section site-column" aria-labelledby="approach-title">
             <SiteReveal class="site-row">
                 <h2 id="approach-title" class="site-title">做法</h2>
                 <div class="site-prose">
+                    <p>針對前面的兩個問題，我做了兩個主要的調整：</p>
                     <ul>
                         <li><strong>依照下單邏輯重新排列</strong>：讓畫面由上而下的順序，就是使用者做決定的順序，先選委託方式，再填價格。</li>
                         <li><strong>四個分頁共用同一套版面</strong>：元件位置與操作按鈕固定不變，切換分頁時介面不再跳動。</li>
-                        <li><strong>逐欄對照，確認資訊沒有遺漏</strong>：把現行版本的欄位逐一對照新版，確認每一個欄位都有去處。</li>
-                        <li><strong>讓原本隱藏的功能被看見</strong>：現行版本點擊委買價、委賣價就能把價格帶入，但畫面上沒有任何提示；新版加上提示 tooltip，讓這個功能被看見。</li>
-                        <li><strong>提前整合業務單位的需求</strong>：業務單位曾提出在下單匣顯示帳務與部位資訊的需求，原本由 PM 安排後續排程。我藉著這次重新設計，一併思考如何將這些資訊整合進版面，在報價下方加上權益數、可用、最大可交易量、成交均、留倉與損益，提前完成這項需求的設計。</li>
                     </ul>
+                    <p>重新排列之後，我把現行版本的欄位逐一對照新版，確認每一個欄位都有去處。</p>
                 </div>
             </SiteReveal>
 
             <SiteReveal class="site-card shot">
                 <SiteZoomImage class="shot__img" src="/images/itrader/wireframe_order.png" alt="新版一般下單匣的線框圖，標出由上而下的填寫順序：1 商品、2 口數、3 委託方式、4 價格；委買價與委賣價旁有「點擊可帶入價格」的提示" />
+            </SiteReveal>
+
+            <SiteReveal class="site-row">
+                <div class="site-prose site-row__end">
+                    <p>在這個過程中，我也一併處理了兩件事：</p>
+                    <ul>
+                        <li><strong>讓原本隱藏的功能被看見</strong>：現行版本點擊委買價、委賣價就能把價格帶入，但畫面上沒有任何提示；新版加上提示 tooltip，讓使用者知道可以這樣操作。</li>
+                        <li><strong>提前整合業務單位的需求</strong>：業務單位曾提出在下單匣顯示帳務與部位資訊，原本由 PM 安排後續排程。我藉著這次重新設計，在報價下方加上權益數、可用、最大可交易量、成交均、留倉與損益，提前完成這項需求的設計。</li>
+                    </ul>
+                </div>
             </SiteReveal>
         </section>
     </div>

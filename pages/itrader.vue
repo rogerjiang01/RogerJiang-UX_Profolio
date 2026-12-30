@@ -19,7 +19,7 @@
     import OutcomeSection from "~/components/OutcomeSection-itrader.vue";
 
     // 分享圖還沒做，先用首頁的
-    usePageMeta({ title: "iTrader", description: "這份案例記錄我如何找出下單動線的問題，並在無法更動交易邏輯的限制下重新設計，再把同樣的想法延伸到智能單。", image: "/og/home.jpg", path: "/itrader" });
+    usePageMeta({ title: "iTrader", description: "這份案例記錄我如何從使用者做決定的順序，找出下單動線的問題，並在無法更動交易邏輯的限制下重新設計，再把同樣的想法延伸到智能單。", image: "/og/home.jpg", path: "/itrader" });
 </script>
 
 <style scoped>
