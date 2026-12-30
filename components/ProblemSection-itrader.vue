@@ -37,7 +37,7 @@
             </SiteReveal>
 
             <SiteReveal class="site-card order">
-                <SiteZoomImage class="order__img" src="/images/itrader/current_trigger.png" alt="現行版一般下單匣的國外期貨分頁，選擇停損限價時，觸發的輸入欄位排在價格之後" />
+                <SiteZoomImage class="order__img" src="/images/itrader/current_trigger.png" alt="現行版一般下單匣的國外期貨分頁，選擇停損限價時，以橘框標出填寫順序：1 價格、2 觸發" />
             </SiteReveal>
 
             <SiteReveal class="site-card order">
@@ -89,9 +89,6 @@
         max-height: none;
         transform: none;
         border-radius: 0;
-    }
-    img.lightbox-image[src*="/itrader/current_trigger"] {
-        --ratio: 1.294;
     }
     img.lightbox-image[src*="/itrader/current_smart"] {
         --ratio: 1.12;
