@@ -17,7 +17,7 @@
             <div class="site-footer__contact">
                 <SiteSocialLinks />
                 <a href="mailto:rogerjiang01@gmail.com" @click="track('contact_link', 'email')">rogerjiang01@gmail.com</a>
-                <a href="https://drive.google.com/file/d/1E1TdoBPHa3c8a9A6oO0zhOApk65tictK/view?usp=sharing" target="_blank" rel="noopener noreferrer" @click="track('resume_link', 'roger_resume')">Roger's resume</a>
+                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" @click="track('resume_link', 'roger_resume')">Roger's resume</a>
             </div>
             <p>© 2026. All Rights Reserved to Roger Jiang.</p>
         </footer>
