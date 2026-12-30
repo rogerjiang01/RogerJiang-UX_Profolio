@@ -26,12 +26,13 @@
 <style scoped>
     .about {
         display: grid;
-        grid-template-columns: 440px minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) 440px;
         align-items: center;
         gap: 80px;
         padding-block: 48px 120px;
     }
     .about__photo {
+        order: 1; /* 電腦版：文字在左、照片在右 */
         width: 100%;
         height: auto;
         border-radius: var(--s-radius);
@@ -63,7 +64,7 @@
     }
     @media (max-width: 1100px) {
         .about {
-            grid-template-columns: 2fr 3fr;
+            grid-template-columns: 3fr 2fr;
             gap: 40px;
         }
     }
@@ -74,6 +75,7 @@
             padding-block: 24px 72px;
         }
         .about__photo {
+            order: 0;
             width: calc(100% + 16px);
             max-width: none;
             margin-inline: -8px;
