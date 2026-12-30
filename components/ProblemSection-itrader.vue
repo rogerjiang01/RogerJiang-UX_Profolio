@@ -103,4 +103,7 @@
     img.lightbox-image[src*="/itrader/current_trigger"] {
         --ratio: 1.294;
     }
+    img.lightbox-image[src*="/itrader/current_smart"] {
+        --ratio: 1.12;
+    }
 </style>

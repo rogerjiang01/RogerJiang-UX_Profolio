@@ -20,6 +20,18 @@
                     <p>在設計之前，我先看了國內外交易平台的下單介面。</p>
                     <p><strong>國內平台</strong>大多用分頁或選項切換不同的商品，但在我看過的平台裡，很少像 iTrader 這樣，把國內外的期貨和選擇權整合在同一個下單匣。我比較的四個平台中，有三個同樣把價格排在限價、市價的選擇之前。因此，「四種商品如何共用一個下單匣」這個問題，我在國內找不到可以直接參考的做法。</p>
                     <p><strong>國外平台</strong>，例如 Interactive Brokers，整合的功能更多，畫面也更精緻。我一開始把它們當成目標，後來才確認，其中許多呈現方式是現有的技術環境做不到的。</p>
+                </div>
+            </SiteReveal>
+
+            <SiteReveal class="site-figures">
+                <figure v-for="item in platforms" :key="item.name" class="site-card site-figure platform">
+                    <SiteZoomImage class="platform__img" :style="{ '--scale': item.scale }" :src="item.src" :alt="item.alt" />
+                    <figcaption class="site-subtitle en">{{ item.name }}</figcaption>
+                </figure>
+            </SiteReveal>
+
+            <SiteReveal class="site-row">
+                <div class="site-prose site-row__end">
                     <p>因此我回到使用者身上，從下單時會依序做哪些決定開始，重新思考每個欄位該放在哪裡。</p>
                 </div>
             </SiteReveal>
@@ -55,7 +67,24 @@
     </div>
 </template>
 
+<script setup>
+    const platforms = [
+        { name: "EasyWin", src: "/images/itrader/research_easywin.png", alt: "EasyWin 的期貨下單介面：用分頁切換期貨和選擇權，價格排在限價的選擇之前", scale: "100%" },
+        { name: "Interactive Brokers", src: "/images/itrader/research_ib.png", alt: "Interactive Brokers 的 Rapid Order Entry 下單介面", scale: "72%" },
+    ];
+</script>
+
 <style scoped>
+    /* 兩張圖一橫一直：圖在卡片裡置中，圖說對齊底部 */
+    .platform {
+        grid-template-rows: 1fr auto;
+        gap: 28px;
+        margin: 0;
+    }
+    .platform__img {
+        width: var(--scale);
+        margin-inline: auto;
+    }
     .shot {
         padding: 56px 40px;
     }
@@ -69,17 +98,22 @@
             padding: 20px;
         }
     }
+    @media (max-width: 576px) {
+        .platform__img {
+            width: 100%;
+        }
+    }
 </style>
 
 <style>
     /* 線框圖和權益數查詢放大：電腦版看得到整張；手機版維持可讀的寬度，在框內捲動（只影響這一頁的圖） */
-    .lightbox-container:has(img:is([src*="/itrader/equity_"], [src*="/itrader/wireframe_"])) {
+    .lightbox-container:has(img:is([src*="/itrader/equity_"], [src*="/itrader/wireframe_"], [src*="/itrader/research_"])) {
         display: block;
         max-height: calc(100vh - 176px);
         overflow: auto;
         border-radius: 8px;
     }
-    img.lightbox-image:is([src*="/itrader/equity_"], [src*="/itrader/wireframe_"]) {
+    img.lightbox-image:is([src*="/itrader/equity_"], [src*="/itrader/wireframe_"], [src*="/itrader/research_"]) {
         width: max(760px, min(95vw, 1136px, calc((100vh - 176px) * var(--ratio, 1.303)))); /* --ratio 是圖片的寬高比 */
         max-width: none;
         max-height: none;
@@ -91,5 +125,11 @@
     }
     img.lightbox-image[src*="/itrader/wireframe_smart_"] {
         width: max(1000px, min(95vw, 1310px, calc((100vh - 176px) * 2.038)));
+    }
+    img.lightbox-image[src*="/itrader/research_easywin"] {
+        width: max(701px, min(95vw, 930px, calc((100vh - 176px) * 1.522)));
+    }
+    img.lightbox-image[src*="/itrader/research_ib"] {
+        width: max(480px, min(95vw, 1060px, calc((100vh - 176px) * 0.814)));
     }
 </style>

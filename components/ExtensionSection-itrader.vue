@@ -35,7 +35,15 @@
                         <li><strong>欄位沒有固定的讀法。</strong>標籤和輸入框一個接一個橫向排列，設定一個條件就要讀三個標籤。委託價格也排在限價、市價之前，和一般下單匣是同一個問題。</li>
                         <li><strong>重要的選項不顯眼。</strong>期貨與選擇權、買與賣都用小小的圓形選項呈現，和旁邊的文字混在一起。</li>
                     </ul>
-                    <!-- 待補：現行版智能單畫面放在這裡（等 Roger 提供） -->
+                </div>
+            </SiteReveal>
+
+            <SiteReveal class="site-card current">
+                <SiteZoomImage class="current__img" src="/images/itrader/current_smart.png" alt="現行版智能一般單：上方是黃底白字的條件，下方是紅底的觸發委託設定" />
+            </SiteReveal>
+
+            <SiteReveal class="site-row">
+                <div class="site-prose site-row__end">
                     <p>現行版本已經把設定分成條件和觸發委託兩塊，我保留這個分法，調整這四個地方：</p>
                     <ul>
                         <li><strong>底色改成外框</strong>：黃色和紅色只留在標題列和外框，仍然能一眼分出兩塊。標籤文字和背景的對比提高到約 9.6:1，更容易閱讀。</li>
@@ -98,6 +106,16 @@
         align-content: start;
         padding: 32px 32px 36px;
     }
+    .current {
+        padding: 56px 40px;
+    }
+    .current__img {
+        max-width: 701px; /* 和「問題」的現行版截圖同寬 */
+        margin-inline: auto;
+    }
+    .current__img :deep(img) {
+        border-radius: 8px;
+    }
     /* 電腦版：兩張卡片並排，圖依序排在下方；手機版：每張圖緊接在自己的卡片下面 */
     .shot {
         order: 1;
@@ -114,6 +132,10 @@
     @media (max-width: 768px) {
         .layout {
             padding: 24px 24px 28px;
+        }
+        .current {
+            margin-inline: -8px;
+            padding: 20px;
         }
         .shot {
             padding: 20px;
