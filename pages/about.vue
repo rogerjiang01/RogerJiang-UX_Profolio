@@ -4,7 +4,7 @@
         <div class="site-prose">
             <h1 class="about__title site-rise" style="--i: 1">Hi，我是<span class="en">Roger</span> 👋</h1>
             <p class="site-rise" style="--i: 2">我由工程背景轉向使用者體驗設計，熱衷以觀察與實驗找出人與科技互動的更自然方式。對我來說，設計不是只讓介面好看，而是讓人與系統的對話更順暢、有意義。</p>
-            <p class="site-rise" style="--i: 3">這份作品集涵蓋團隊專案與個人練習：與團隊完成的 <span class="site-accent">Reframe</span> 展現完整 UX 流程；個人 side project <span class="site-accent">Streetsnap</span> 探索互動式街拍；<span class="site-accent">Interior</span> 強化前端切版能力；為新開咖啡廳設計的<span class="site-accent">蒔在菜單</span>則落實於實體情境。</p>
+            <p class="site-rise" style="--i: 3">這份作品集涵蓋個人產品、工作專案、團隊專案與個人練習：獨立開發並已上線的 <span class="site-accent">Laeta</span> 讓手沖紀錄跟上沖煮當下的節奏；<span class="site-accent">iTrader</span> 為元大期貨的電腦版交易軟體重新設計下單動線；與團隊完成的 <span class="site-accent">Reframe</span> 展現完整 UX 流程；個人 side project <span class="site-accent">Streetsnap</span> 探索互動式街拍；<span class="site-accent">Interior</span> 強化前端切版能力；為新開咖啡廳設計的<span class="site-accent">蒔在菜單</span>則落實於實體情境。</p>
             <p class="site-rise" style="--i: 4">我持續在設計與技術之間求平衡，期望以人為本的思維，創造直覺、愉悅且有共鳴的使用體驗。</p>
             <p class="site-rise" style="--i: 5"><a class="about__resume" href="https://drive.google.com/file/d/1E1TdoBPHa3c8a9A6oO0zhOApk65tictK/view?usp=sharing" target="_blank" rel="noopener noreferrer" @click="trackResumeClick">Roger's resume</a></p>
         </div>

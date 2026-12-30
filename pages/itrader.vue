@@ -1,6 +1,6 @@
 <template>
     <div>
-        <SiteCaseHero photo="/images/itrader/itrader_hero_screen.jpg" focus-mobile="73% 50%">
+        <SiteCaseHero photo="/images/itrader/itrader_hero.jpg" photo-mobile="/images/itrader/itrader_hero_mobile.jpg" focus-mobile="53% 0%">
             <template #title><span class="name en">iTrader</span></template>
             <template #subtitle><span>從下單動線</span><span>重新設計下單匣</span></template>
         </SiteCaseHero>
@@ -18,8 +18,7 @@
     import ExtensionSection from "~/components/ExtensionSection-itrader.vue";
     import OutcomeSection from "~/components/OutcomeSection-itrader.vue";
 
-    // 分享圖還沒做，先用首頁的
-    usePageMeta({ title: "iTrader", description: "這份案例記錄我如何從使用者做決定的順序，找出下單動線的問題，並在無法更動交易邏輯的限制下重新設計，再把同樣的想法延伸到智能單。", image: "/og/home.jpg", path: "/itrader" });
+    usePageMeta({ title: "iTrader", description: "為元大期貨的電腦版交易軟體重新設計下單匣，讓畫面的順序，就是使用者下單交易的順序。", image: "/og/itrader.jpg", path: "/itrader" });
 </script>
 
 <style scoped>

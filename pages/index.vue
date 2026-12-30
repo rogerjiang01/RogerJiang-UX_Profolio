@@ -27,6 +27,12 @@
             </SiteReveal>
 
             <SiteReveal>
+                <SiteCaseCard title="iTrader" description="為元大期貨的電腦版交易軟體重新設計下單匣，讓畫面的順序，就是使用者下單交易的順序。" facts="UX/UI 設計師，負責問題定義、設計提案與規格交付；設計已核准並移交開發，尚未上線" link="/itrader" tint="#eceef7" layout="left">
+                    <img class="photo is-photo" style="object-position: 53% 30%" src="/images/itrader/itrader_card.jpg" alt="" loading="lazy" />
+                </SiteCaseCard>
+            </SiteReveal>
+
+            <SiteReveal>
                 <SiteCaseCard title="Reframe" description="為重視健康與體態者設計一款一站式整合App，讓健身與飲食控制更直覺、更能持續下去。" facts="四人團隊的領導者，負責 App 介面設計、企劃書與訪談大綱" link="/reframe" tint="#ecf1f3" layout="right">
                     <img class="reframe is-object" src="/images/reframe/Reframe_mockup2_mobile.png" alt="" loading="lazy" />
                 </SiteCaseCard>
