@@ -40,23 +40,12 @@
                 <SiteZoomImage class="order__img" src="/images/itrader/current_trigger.png" alt="現行版一般下單匣的國外期貨分頁，選擇停損限價時，觸發的輸入欄位排在價格之後" />
             </SiteReveal>
 
-            <SiteReveal class="site-figures">
-                <div v-for="item in tabs" :key="item.src" class="site-card site-figure">
-                    <SiteZoomImage v-bind="item" />
-                </div>
+            <SiteReveal class="site-card order">
+                <SiteLoopVideo class="order__img" src="/_videos/itrader/order_tabs.mp4" label="現行版一般下單匣依序切換國內期貨、國外期貨、國內選擇權、國外選擇權四個分頁，相同的元件出現在不同的位置" />
             </SiteReveal>
         </section>
     </div>
 </template>
-
-<script setup>
-    const tabs = [
-        { src: "/images/itrader/current_tab_1.png", alt: "現行版一般下單匣：國內期貨分頁" },
-        { src: "/images/itrader/current_tab_2.png", alt: "現行版一般下單匣：國外期貨分頁" },
-        { src: "/images/itrader/current_tab_3.png", alt: "現行版一般下單匣：國內選擇權分頁" },
-        { src: "/images/itrader/current_tab_4.png", alt: "現行版一般下單匣：國外選擇權分頁" },
-    ];
-</script>
 
 <style scoped>
     /* 和 Laeta 的資料列一致 */
@@ -74,6 +63,7 @@
         max-width: 701px; /* 02 的原始寬度，再放大會糊；觸價委託比照同寬 */
         margin-inline: auto;
     }
+    .order__img.order__img :deep(video),
     .order__img :deep(img) {
         border-radius: 8px;
     }
