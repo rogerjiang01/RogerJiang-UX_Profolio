@@ -5,7 +5,7 @@
             <h1 class="hero__title site-rise"><slot name="title" /></h1>
             <p class="hero__subtitle site-rise" style="--i: 1"><slot name="subtitle">{{ subtitle }}</slot></p>
         </div>
-        <div class="hero__card site-rise" style="--i: 2">
+        <div class="hero__card site-rise" :class="{ 'hero__card--full': photoFull }" style="--i: 2">
             <picture>
                 <source v-if="photoMobile" media="(max-width: 768px)" :srcset="photoMobile" />
                 <img class="hero__photo" :src="photo" alt="" :style="{ '--focus': focusMobile }" />
@@ -24,6 +24,7 @@
         photo: { type: String, required: true },
         photoMobile: { type: String, default: "" },
         focusMobile: { type: String, default: "62% 50%" }, // 手機版照片的對焦位置
+        photoFull: { type: Boolean, default: false }, // 顯示完整的 3:2 照片，不裁切
         phone: { type: String, default: "" },
         phoneVideo: { type: String, default: "" }, // 有影片時，phone 放螢幕透明的手機外框
         phonePoster: { type: String, default: "" },
@@ -58,6 +59,10 @@
         margin: 48px auto 0;
         overflow: hidden;
         border-radius: var(--s-radius);
+    }
+    .hero__card.hero__card--full {
+        height: auto;
+        aspect-ratio: 3 / 2;
     }
     .hero__photo {
         width: 100%;

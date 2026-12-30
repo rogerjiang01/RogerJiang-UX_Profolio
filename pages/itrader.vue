@@ -1,6 +1,6 @@
 <template>
     <div>
-        <SiteCaseHero photo="/images/itrader/itrader_hero.jpg" photo-mobile="/images/itrader/itrader_hero_mobile.jpg" focus-mobile="53% 0%">
+        <SiteCaseHero photo="/images/itrader/itrader_hero.jpg" photo-full>
             <template #title><span class="name en">iTrader</span></template>
             <template #subtitle><span>從下單動線</span><span>重新設計下單匣</span></template>
         </SiteCaseHero>
